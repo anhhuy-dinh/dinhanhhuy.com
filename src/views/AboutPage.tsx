@@ -34,7 +34,19 @@ export default function AboutPage() {
         {/* ── Bio + Quick Facts ── */}
         <Reveal delay={0.15}>
         <div className="card mb-12 p-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-[190px_1.2fr_1fr]">
+            {/* Portrait */}
+            <div className="mx-auto w-44 shrink-0 md:mx-0 md:w-full">
+              <Image
+                src="/images/portrait.jpg"
+                alt="Anh-Huy Dinh"
+                width={380}
+                height={475}
+                priority
+                className="aspect-[4/5] w-full rounded-xl border border-line object-cover"
+              />
+            </div>
+
             {/* Bio paragraph + social links */}
             <div className="flex flex-col">
               <p className="mb-5 text-base leading-[1.85] text-neutral-300">
