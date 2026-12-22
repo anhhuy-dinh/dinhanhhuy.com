@@ -7,20 +7,18 @@ const LINKS = [
   { label: "GitHub", href: "https://github.com/anhhuy-dinh", Icon: FiGithub },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/anh-huy-dinh-534364250/", Icon: FiLinkedin },
   { label: "Google Scholar", href: "https://scholar.google.com/citations?user=4biuKawAAAAJ", Icon: SiGooglescholar },
+  { label: "CV", href: "/cv.pdf", Icon: FiFileText },
 ];
 
 export default function SocialLinks() {
-  const box = "flex h-11 items-center justify-center rounded-xl bg-ink text-surface transition-opacity hover:opacity-80";
+  const box = "flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-surface transition-opacity hover:opacity-80";
   return (
     <div className="flex flex-wrap gap-2">
       {LINKS.map(({ label, href, Icon }) => (
-        <a key={label} href={href} aria-label={label} title={label} className={`${box} w-11`}>
+        <a key={label} href={href} aria-label={label} title={label} className={box}>
           <Icon size={19} aria-hidden />
         </a>
       ))}
-      <a href="/cv.pdf" className={`${box} gap-2 px-4 text-[15px] font-semibold`}>
-        <FiFileText size={18} aria-hidden /> CV
-      </a>
     </div>
   );
 }
