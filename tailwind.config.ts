@@ -1,38 +1,27 @@
 import type { Config } from "tailwindcss";
 
+// Colors are CSS variables so light and dark share the same class names.
+// Change the palette in src/app/globals.css.
 const config: Config = {
-  content: [
-    "./src/views/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/components/**/*.{ts,tsx}", "./src/app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Brand accent (violet → indigo gradient endpoints)
-        accent: {
-          light: "#c4b5fd",
-          DEFAULT: "#8e6ff7",
-          dark: "#4c29c5",
-        },
-        // Page background
-        surface: "#09090b",
-        // Single border token — all hairlines, dividers, card borders
-        line: "rgba(255,255,255,0.08)",
+        surface: "var(--surface)",
+        panel: "var(--panel)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        line: "var(--line)",
+        title: "var(--title)",
+        shape: "var(--shape)",
+        mark: "var(--mark)",
       },
+      fontFamily: { sans: ["var(--font-sora)", "Arial", "sans-serif"] },
       fontSize: {
-        // Fluid heading scale
-        hero: ["clamp(3rem,6vw,5.5rem)", { lineHeight: "1.05", letterSpacing: "-0.03em" }],
-        h1: ["clamp(2rem,4vw,3rem)", { lineHeight: "1.15", letterSpacing: "-0.03em" }],
-        h2: ["clamp(1.5rem,3vw,2rem)", { lineHeight: "1.2", letterSpacing: "-0.03em" }],
+        hero: ["clamp(2.75rem,5.4vw,4.75rem)", { lineHeight: "1.04", letterSpacing: "-0.055em" }],
+        h2: ["clamp(2.1rem,3.6vw,3.1rem)", { lineHeight: "1.12", letterSpacing: "-0.045em" }],
       },
-      backgroundImage: {
-        "accent-grad": "linear-gradient(135deg,#8e6ff7,#4c29c5)",
-        "accent-grad-text": "linear-gradient(135deg,#c4b5fd 0%,#8e6ff7 50%,#4c29c5 100%)",
-      },
-      maxWidth: {
-        content: "1100px",
-      },
+      maxWidth: { content: "1160px" },
     },
   },
   plugins: [],

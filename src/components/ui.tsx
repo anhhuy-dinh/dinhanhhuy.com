@@ -1,50 +1,36 @@
 // ─── Shared UI primitives ─────────────────────────────────────────────────────
-import React, { ReactNode } from "react";
+import type { ReactNode } from "react";
+import type { TextSegment } from "@/types";
 
-// Gradient text span (violet → indigo) — the single brand signature
-export function GradText({ children }: { children: ReactNode }) {
-  return <span className="grad-text">{children}</span>;
+// Text made of plain strings, bold parts and links (see src/data)
+export function RichText({ segments }: { segments: TextSegment[] }) {
+  return (
+    <>
+      {segments.map((seg, i) => {
+        if (typeof seg === "string") return <span key={i}>{seg}</span>;
+        if (seg.href) return <a key={i} href={seg.href} className="link">{seg.text}</a>;
+        return <strong key={i} className="font-semibold">{seg.text}</strong>;
+      })}
+    </>
+  );
 }
 
-// Glassmorphism card wrapper
-export function Card({ children, className = "", style = {} }: { children: ReactNode; className?: string; style?: React.CSSProperties }) {
+// One topic, roughly one screen tall. Longer content simply scrolls.
+export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <div className={`card ${className}`} style={style}>
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto flex max-w-content flex-col justify-center px-6 py-16 md:min-h-[82vh] md:px-10 md:py-24">
+      <h2 id={`${id}-title`} className="mb-8 text-h2 font-semibold text-title md:mb-12">{title}</h2>
       {children}
-    </div>
+    </section>
   );
 }
 
-// Pill tag (used for update categories, tech stacks etc.)
-export function Tag({ label }: { label: string }) {
+// Date on the left, content on the right
+export function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
-    <span className="whitespace-nowrap rounded bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent-light border border-accent/20">
-      {label}
-    </span>
-  );
-}
-
-// Badge config per project IP status
-const BADGE_CONFIG = {
-  patent: { className: "bg-amber-400/10 text-amber-400 border-amber-400/20", label: "Patent Pending" },
-  prop:   { className: "bg-red-400/10 text-red-400 border-red-400/20",       label: "Proprietary" },
-  open:   { className: "bg-green-400/10 text-green-400 border-green-400/20", label: "Open Research" },
-};
-
-export function StatusBadge({ type }: { type: "open" | "patent" | "prop" }) {
-  const b = BADGE_CONFIG[type];
-  return (
-    <span className={`whitespace-nowrap rounded border px-2 py-0.5 text-xs font-semibold ${b.className}`}>
-      {b.label}
-    </span>
-  );
-}
-
-// Page layout wrapper — entrance animation handled by app/template.tsx
-export function PageWrapper({ children }: { children: ReactNode }) {
-  return (
-    <div className="relative z-[1] min-h-screen pt-[60px]">
-      {children}
+    <div className="grid gap-x-10 gap-y-1.5 border-t border-line py-7 first:border-t-0 first:pt-0 md:grid-cols-[215px_1fr]">
+      <div className="text-[15px] leading-7 text-muted">{label}</div>
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }

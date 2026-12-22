@@ -3,7 +3,7 @@ import type { Award } from "@/types";
 // ─── EDIT HERE: Awards & Recognition ─────────────────────────────────────────
 const awards: Award[] = [
   {
-    title: "Certificate of Merit — Graduate with High Distinction",
+    title: "Certificate of Merit for Graduation with High Distinction",
     year: "2022",
     desc: "Awarded by the director of Vietnam National University Ho Chi Minh City for graduating with outstanding academic performance.",
   },
@@ -13,8 +13,8 @@ const awards: Award[] = [
     desc: "Awarded by the Vietnam Institute for Advanced Study in Mathematics (VIASM) to outstanding mathematics students nationwide.",
   },
   {
-    title: "Promoting Learning Scholarship — Top 5%",
-    year: "2018 — 2022",
+    title: "Promoting Learning Scholarship (top 5% of students)",
+    year: "2018 to 2022",
     desc: "Awarded each year by Ho Chi Minh City University of Science to the top 5% of students for sustained academic excellence.",
   },
 ];

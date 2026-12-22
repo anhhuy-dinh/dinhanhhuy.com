@@ -1,108 +1,79 @@
 "use client";
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { GradText } from "@/components/ui";
+import { useEffect, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 
-const NAV_ITEMS = [
-  { label: "Home",         href: "/" },
-  { label: "About",        href: "/about" },
-  // { label: "Projects",     href: "/projects" },
-  { label: "Publications", href: "/publications" },
-  { label: "Awards",       href: "/awards" },
-  // { label: "Contact",   href: "/contact" },
-];
+const SECTIONS = ["About", "Education", "Publications", "Experience", "Service", "Skills", "Awards"].map(label => ({
+  label,
+  id: label.toLowerCase(),
+}));
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("theme", next); } catch { /* private browsing: keep it for this visit only */ }
+}
 
 export default function Nav() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
 
+  // Highlight the section the reader is in
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const update = () => {
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      const passed = SECTIONS.filter(s => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.4);
+      setActive(atEnd ? SECTIONS[SECTIONS.length - 1].id : passed[passed.length - 1]?.id ?? "");
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
-  // Close the mobile menu on navigation
-  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const iconButton = "flex h-11 w-11 items-center justify-center rounded-xl hover:bg-panel";
 
   return (
-    <motion.nav
-      initial={{ y: -48, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.65, ease: "easeOut" }}
-      className="fixed top-6 left-1/2 z-[9999] w-[95%] max-w-3xl -translate-x-1/2 transition-all duration-300"
-      style={{ x: "-50%" }}
-    >
-      <div
-        className={`flex items-center justify-between rounded-full border px-6 py-2.5 backdrop-blur-xl transition-[background,border-color,box-shadow] duration-300 ${
-          scrolled || open
-            ? "bg-surface/85 border-line shadow-[0_8px_30px_rgba(0,0,0,0.5)]"
-            : "bg-transparent border-transparent"
-        }`}
-      >
-        {/* Logo + name */}
-        <Link href="/" className="flex items-center gap-2 text-base font-extrabold tracking-tight text-white no-underline">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="logo" className="h-[22px] w-auto" />
-          <span>
-            Huy Dinh<GradText>.</GradText>
-          </span>
-        </Link>
-
-        {/* Desktop links */}
-        <div className="flex items-center gap-1 max-md:hidden">
-          {NAV_ITEMS.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`relative rounded-full px-3 py-1.5 text-sm font-medium no-underline transition-colors duration-200 ${
-                isActive(item.href)
-                  ? "bg-white/10 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
-                  : "text-zinc-200 hover:text-white"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-
-        {/* Mobile menu toggle */}
-        <button
-          onClick={() => setOpen(prev => !prev)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          className="hidden cursor-pointer border-0 bg-transparent p-1 text-white max-md:flex"
+    <header className="sticky top-0 z-10 bg-surface">
+      <div className="mx-auto flex h-[72px] max-w-content items-center gap-2 px-6 md:px-10">
+        <a href="#top" className="mr-auto flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
+          <span className="logo-mark" aria-hidden /> Huy Dinh
+        </a>
+        <nav
+          id="site-nav"
+          aria-label="Sections"
+          className={`${open ? "grid" : "hidden"} absolute inset-x-0 top-full grid-cols-2 gap-x-6 border-b border-line bg-surface px-6 pb-5 lg:static lg:mr-3 lg:flex lg:gap-6 lg:border-0 lg:p-0`}
         >
-          {open ? <X size={20} /> : <Menu size={20} />}
+          {SECTIONS.map(s => (
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              onClick={() => setOpen(false)}
+              aria-current={active === s.id ? "location" : undefined}
+              className={`py-3 lg:text-sm ${active === s.id ? "link text-ink" : "text-muted hover:text-ink"}`}
+            >
+              {s.label}
+            </a>
+          ))}
+        </nav>
+        <button type="button" onClick={toggleTheme} aria-label="Switch between light and dark" title="Switch between light and dark" className={iconButton}>
+          <Moon size={20} className="icon-moon" aria-hidden />
+          <Sun size={20} className="icon-sun" aria-hidden />
+        </button>
+        <button type="button" onClick={() => setOpen(v => !v)} aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="site-nav" className={`${iconButton} lg:hidden`}>
+          {open ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
         </button>
       </div>
-
-      {/* Mobile menu panel */}
-      {open && (
-        <div className="mt-2 flex flex-col gap-1 rounded-2xl border border-line bg-surface/95 p-2 backdrop-blur-xl md:hidden">
-          {NAV_ITEMS.map(item => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`rounded-xl px-4 py-2.5 text-sm font-medium no-underline transition-colors ${
-                isActive(item.href)
-                  ? "bg-white/10 text-white"
-                  : "text-zinc-200 hover:bg-white/5 hover:text-white"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </motion.nav>
+    </header>
   );
 }

@@ -1,37 +1,31 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Sora } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import AmbientBackground from "@/components/AmbientBackground";
 import "./globals.css";
 
-const inter = Inter({ subsets:["latin"], variable:"--font-inter", weight:["300","400","500","600","700","800","900"] });
+const sora = Sora({ subsets: ["latin", "latin-ext"], variable: "--font-sora" });
 
 export const metadata: Metadata = {
-  title: {
-    default: "Hi! I'm Huy | Site of Huy",
-    template: "%s | Huy Dinh",
-  },
-  description: "Portfolio of Huy Dinh — PhD Student in Electrical Engineering",
-  icons: {
-    icon: "/logo.svg",
-    shortcut: "/logo.svg",
-    apple: "/logo.svg",
-  },
+  title: "Huy Dinh | Active sensing and embedded AI",
+  description:
+    "Huy Dinh is a PhD student in Electrical Engineering at the University of Colorado Denver, working on active sensing and embedded AI for remote healthcare and rehabilitation.",
+  icons: { icon: "/logo.svg", shortcut: "/logo.svg", apple: "/logo.svg" },
 };
+
+// Runs before first paint so the page never flashes the wrong theme
+const themeScript = `(()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} relative min-h-screen`}>
-        {/* Ambient glow blobs (scroll parallax) + noise */}
-        <AmbientBackground />
-
-        <div className="relative z-[1] min-h-screen">
-          <Nav />
-          {children}
-          <Footer />
-        </div>
+    <html lang="en" className={sora.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <Nav />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

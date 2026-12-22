@@ -2,89 +2,60 @@
 @tailwind components;
 @tailwind utilities;
 
-html, body { height: 100%; background: theme(colors.surface); color: #fff; overflow-x: hidden; }
-body { font-family: var(--font-inter, "Inter", Arial, sans-serif); }
-
-::selection { background: rgba(142,111,247,0.3); color: #fff; }
-
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: theme(colors.surface); }
-::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: theme(colors.accent.DEFAULT); }
-
-@layer components {
-  .btn {
-    @apply inline-flex items-center gap-1.5 px-6 py-3 rounded-xl text-sm font-semibold cursor-pointer no-underline relative overflow-hidden border-0 transition-shadow duration-200;
-  }
-  .btn-grad {
-    @apply bg-accent-grad text-white;
-  }
-  .btn-grad::after {
-    content: '';
-    @apply absolute inset-0;
-    background: linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent);
-    transform: translateX(-120%);
-    transition: transform .42s ease;
-  }
-  .btn-grad:hover::after { transform: translateX(0); }
-  .btn-grad:hover { box-shadow: 0 0 28px rgba(142,111,247,.5); }
-  .btn-ghost {
-    @apply bg-transparent text-neutral-300 border border-line transition-colors;
-  }
-  .btn-ghost:hover { @apply text-white border-accent; }
-
-  .card {
-    @apply relative overflow-hidden rounded-2xl border border-line;
-    background: rgba(39,39,42,0.4);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: border-color .3s, box-shadow .3s, transform .3s;
-  }
-  .card::before {
-    content: '';
-    @apply absolute bottom-0 left-0 right-0 pointer-events-none opacity-0;
-    height: 60%;
-    background: linear-gradient(to top,rgba(142,111,247,.07),transparent);
-    transition: opacity .3s;
-  }
-  .card::after {
-    content: '';
-    @apply absolute inset-x-0 top-0 pointer-events-none opacity-0;
-    height: 1px;
-    background: linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
-    transition: opacity .3s;
-  }
-  .card:hover {
-    border-color: rgba(142,111,247,0.3);
-    box-shadow: 0 8px 40px -12px rgba(142,111,247,0.2);
-    transform: translateY(-2px);
-  }
-  .card:hover::before { @apply opacity-100; }
-  .card:hover::after { @apply opacity-100; }
-
-  /* Gradient text — the single brand signature */
-  .grad-text {
-    @apply bg-accent-grad-text bg-clip-text text-transparent inline-block;
-  }
+/* ─── EDIT HERE: colors ─────────────────────────────────────────────────────
+   title is a deeper #8DB9F0 in light mode, because the original is too pale to read as text. */
+:root {
+  color-scheme: light;
+  --surface: #e9e8f8;
+  --panel: #f7f6fd;
+  --ink: #111217;
+  --muted: #4a4d5c;
+  --line: #cbcae2;
+  --title: #2868b4;
+  --shape: #8db9f0;
+  --mark: #f5b69e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #111217;
+  --panel: #1b1d25;
+  --ink: #dfe5eb;
+  --muted: #a3aab6;
+  --line: #30333d;
+  --title: #ef233c;
+  --shape: #ef233c;
+  --mark: #ef233c;
 }
 
-.page-enter { animation: fadeUp .4s ease both; }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+html { scroll-padding-top: 72px; }
+body { @apply bg-surface font-sans text-ink antialiased; }
+::selection { background: var(--mark); color: #111217; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
-.dot-ping { position: absolute; inset: 0; border-radius: 50%; background: theme(colors.accent.DEFAULT); animation: ping 1.5s cubic-bezier(0,0,0.2,1) infinite; opacity: 0.75; pointer-events: none; }
-@keyframes ping { 75%,100% { transform: scale(2.2); opacity: 0; } }
-
-spline-viewer { width: 100%; height: 100%; background: transparent; }
-spline-viewer::part(logo) { display: none !important; }
-
-/* Keyboard focus */
-:focus-visible { outline: 2px solid theme(colors.accent.DEFAULT); outline-offset: 2px; border-radius: 4px; }
-
-/* Respect reduced-motion preference */
-@media (prefers-reduced-motion: reduce) {
-  *, ::before, ::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+@layer components {
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
   }
+  .link:hover { text-decoration-thickness: 3px; }
+
+  /* The logo file as a mask, so it follows the theme color */
+  .logo-mark {
+    width: 30px;
+    height: 26px;
+    background: var(--title);
+    mask: url("/logo.svg") center / contain no-repeat;
+    -webkit-mask: url("/logo.svg") center / contain no-repeat;
+  }
+
+  /* Theme button: show the icon of the theme you would switch to */
+  .icon-sun { display: none; }
+  [data-theme="dark"] .icon-sun { display: block; }
+  [data-theme="dark"] .icon-moon { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }

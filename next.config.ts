@@ -1,10 +1,14 @@
 import type { NextConfig } from "next";
+
+// The site is a single page: old page URLs jump to the matching section.
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [
-      { protocol:"https", hostname:"images.unsplash.com" },
-      { protocol:"https", hostname:"cdn.jsdelivr.net" },
-    ],
+  async redirects() {
+    return [
+      { source: "/about", destination: "/#about", permanent: false },
+      { source: "/publications", destination: "/#publications", permanent: false },
+      { source: "/awards", destination: "/#awards", permanent: false },
+      { source: "/projects", destination: "/", permanent: false },
+    ];
   },
 };
 export default nextConfig;

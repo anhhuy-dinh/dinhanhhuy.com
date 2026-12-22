@@ -24,7 +24,7 @@ const updates: Update[] = [
       "Paper ",
       { text: "EchoVision", bold: true },
       " is accepted at ",
-      { text: "EIFCOM 2026", href: "https://eifcom26.pages.dev/" },
+      { text: "EIFCom 2026", href: "https://eifcom26.pages.dev/" },
       ", co-located with ",
       { text: "ACM MobiSys 2026", href: "https://www.sigmobile.org/mobisys/2026/" },
       ".",
@@ -42,7 +42,7 @@ const updates: Update[] = [
     date: "Jun 2025",
     desc: [
       "Volunteered at ",
-      { text: "IEEE ICPMH 2025", bold: true },
+      { text: "IEEE ICPHM 2025", bold: true },
       " held in Denver, CO, USA.",
     ],
   },
