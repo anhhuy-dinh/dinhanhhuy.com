@@ -52,3 +52,11 @@ export interface Project {
   tech: string[];
   link: string | null;
 }
+
+export interface ResearchTopic {
+  title: string;
+  summary: string;
+  status: string;
+  href?: string;
+  image?: string; // published work only
+}

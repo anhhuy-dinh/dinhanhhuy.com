@@ -1,24 +1,18 @@
-export interface ResearchProject { title: string; summary: string; photo: string; href?: string }
+import type { ResearchTopic } from "@/types";
 
-// ─── EDIT HERE: Research highlights (first one is shown large) ───────────────
-// photo: MOCK ONLY, describes the picture that belongs here
-const research: ResearchProject[] = [
+// ─── EDIT HERE: Selected research ────────────────────────────────────────────
+// Unpublished work: broad topic only. No methods, devices, results or pictures.
+// image (optional): only for published work, e.g. "/images/echovision.jpg"
+const research: ResearchTopic[] = [
   {
-    title: "Levitating volumetric display",
-    summary: "A glasses-free 3D display built from a levitated, rapidly rotating LED matrix.",
-    photo: "Photo or short video of the display running",
-  },
-  {
-    title: "Taste perception from EEG",
-    summary: "Classifying taste perception with EEG signal processing and current stimulation.",
-    photo: "Photo of the EEG setup",
-  },
-  {
-    title: "EchoVision",
-    summary: "Real-time vision models for assistive navigation, split between NPU and CPU.",
-    photo: "Photo of the device, or a figure from the paper",
+    title: "Assistive navigation",
+    summary: "Vision models that run in real time on small devices.",
+    status: "Published, EIFCom 2026",
     href: "https://doi.org/10.1145/3812836.3814756",
   },
+  { title: "Lung health at home", summary: "Sensing systems for home-based pulmonary monitoring.", status: "Ongoing" },
+  { title: "Taste perception", summary: "Neural decoding of how people perceive taste.", status: "Ongoing" },
+  { title: "Remote interaction", summary: "Physical interaction at a distance, with robotics and 3D telepresence.", status: "Ongoing" },
 ];
 
 export default research;

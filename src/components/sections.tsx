@@ -1,12 +1,11 @@
 import Image from "next/image";
 import { EntryHead, RichText, Section, Timeline, TimelineItem } from "@/components/ui";
-import { bio, education, experience } from "@/data/about";
+import { bio, education, experience, skillsGrouped } from "@/data/about";
 import awards from "@/data/awards";
 import patents from "@/data/patents";
 import publications from "@/data/publications";
-import research, { type ResearchProject } from "@/data/research";
+import research from "@/data/research";
 import service from "@/data/service";
-import skills from "@/data/skills";
 import type { ServiceGroup } from "@/types";
 
 export function About() {
@@ -19,30 +18,24 @@ export function About() {
   );
 }
 
-// MOCK ONLY: an empty space marks where the real picture goes
-function ProjectFigure({ project, large = false }: { project: ResearchProject; large?: boolean }) {
-  return (
-    <article data-reveal className={large ? "flex flex-col md:row-span-2" : ""}>
-      <div className={`flex items-center justify-center rounded-2xl bg-photo p-6 text-center text-[15px] text-muted ${large ? "aspect-[4/3] md:aspect-auto md:flex-1" : "aspect-[16/9]"}`}>
-        <span className="max-w-[17em]">{project.photo}</span>
-      </div>
-      <h3 className={`mt-4 font-semibold tracking-tight ${large ? "text-xl" : "text-[17px]"}`}>
-        {project.href ? <a href={project.href} className="link">{project.title}</a> : project.title}
-      </h3>
-      <p className="mt-1 leading-7 text-muted">{project.summary}</p>
-    </article>
-  );
-}
-
-// Full width, unlike the other sections, so the pictures lead
+// Full width, unlike the other sections: one column per topic
 export function Research() {
   return (
     <section id="research" aria-labelledby="research-title" className="mx-auto max-w-content px-6 pb-14 md:px-10">
       <div className="border-t border-line pt-12">
-        <h2 id="research-title" data-reveal className="title mb-8 text-h2 font-semibold">Research</h2>
-        <div className="grid gap-x-8 gap-y-9 md:grid-cols-[1.65fr_1fr]">
-          {research.map((p, i) => <ProjectFigure key={p.title} project={p} large={i === 0} />)}
-        </div>
+        <h2 id="research-title" data-reveal className="title mb-8 text-h2 font-semibold">Selected research</h2>
+        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {research.map(r => (
+            <li key={r.title} data-reveal>
+              <h3 className="text-[17px] font-semibold leading-7 tracking-tight">
+                {r.href ? <a href={r.href} className="link">{r.title}</a> : r.title}
+              </h3>
+              <p className="mt-1 leading-7">{r.summary}</p>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{r.status}</p>
+              {r.image && <Image src={r.image} alt={`Figure from the published paper: ${r.title}`} width={480} height={300} className="mt-4 h-auto w-full rounded-xl" />}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -173,14 +166,25 @@ export function Service() {
 export function Skills() {
   return (
     <Section id="skills" title="Skills">
-      <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
-        {skills.map(s => (
-          <div key={s.group} data-reveal>
-            <dt className="text-[17px] font-semibold leading-7 tracking-tight">{s.group}</dt>
-            <dd className="mt-1 text-[15px] leading-7 text-muted">{s.items}</dd>
+      <div className="space-y-8">
+        {skillsGrouped.map(g => (
+          <div key={g.group} data-reveal>
+            <h3 className="mb-3 border-b border-line pb-2 font-semibold">{g.group}</h3>
+            <ul className="flex flex-wrap gap-2">
+              {g.items.map(s => (
+                <li key={s.name} className="flex items-center gap-2 rounded-full bg-panel py-1.5 pl-2 pr-4 text-[15px]">
+                  {/* White dot behind the icon keeps dark logos visible in dark mode */}
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={s.icon} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                  </span>
+                  {s.name}
+                </li>
+              ))}
+            </ul>
           </div>
         ))}
-      </dl>
+      </div>
     </Section>
   );
 }

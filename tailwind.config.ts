@@ -13,7 +13,6 @@ const config: Config = {
         muted: "var(--muted)",
         line: "var(--line)",
         mark: "var(--mark)",
-        photo: "var(--photo)",
       },
       fontFamily: { sans: ["var(--font-sora)", "Arial", "sans-serif"] },
       fontSize: {

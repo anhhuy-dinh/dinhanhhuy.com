@@ -15,6 +15,7 @@ All text lives in `src/data/`:
 | File | What it holds |
 |---|---|
 | `about.ts` | First screen, About, Education, Experience (with teaching), Skills |
+| `research.ts` | Selected research; unpublished work as broad topics only, images only for published work |
 | `updates.ts` | Latest updates, newest first (the first 4 show, the rest are under "Earlier updates") |
 | `publications.ts` | Papers; `href` links the title to the paper; write authors as initials + family name |
 | `patents.ts` | Patents |
