@@ -16,7 +16,7 @@
   --title-a: #1f5fae;
   --title-b: #4583cd;
   --link: #1f5fae;
-  --accent: #ee9a7b;
+  --accent: #4583cd;
   --card-shadow: 0 12px 32px -20px rgba(50, 70, 130, 0.3);
   --mark: #ee9a7b;
   --shape: linear-gradient(150deg, #8db9f0 15%, #c3c4f2 55%, #f5b69e 100%);
@@ -38,7 +38,7 @@
   --accent: #ff6573;
   --card-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.6);
   --mark: #ef233c;
-  --shape: linear-gradient(150deg, #ef233c 25%, #7d1024 100%);
+  --shape: linear-gradient(150deg, #ef233c 20%, #ff6573 58%, #f5b69e 100%);
   --glass: linear-gradient(135deg, rgba(223, 229, 235, 0.12), rgba(223, 229, 235, 0.035));
   --glass-edge: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.04) 65%, rgba(255, 255, 255, 0.28));
   --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.6), inset 0 1px 14px rgba(255, 255, 255, 0.04);
