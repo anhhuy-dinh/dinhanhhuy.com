@@ -15,6 +15,7 @@
   --title-a: #1f5fae;
   --title-b: #4583cd;
   --link: #1f5fae;
+  --card-shadow: 0 12px 32px -20px rgba(50, 70, 130, 0.3);
   --mark: #ee9a7b;
   --shape: linear-gradient(150deg, #8db9f0 15%, #c3c4f2 55%, #f5b69e 100%);
   --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3));
@@ -31,6 +32,7 @@
   --title-a: #ef233c;
   --title-b: #ff6573;
   --link: #ff6573;
+  --card-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.6);
   --mark: #ef233c;
   --shape: linear-gradient(150deg, #ef233c 25%, #7d1024 100%);
   --glass: linear-gradient(135deg, rgba(223, 229, 235, 0.12), rgba(223, 229, 235, 0.035));
@@ -52,7 +54,7 @@ p { text-wrap: pretty; }
   /* Dark one-color logos turn light in dark mode */
   [data-theme="dark"] .logo-light-on-dark { filter: grayscale(1) invert(1) brightness(1.15); }
 
-  /* Liquid glass, for the floating menu only: blurred body, bright rim, soft inner light */
+  /* Liquid glass, for the floating menu and research boxes: blurred body, bright rim, soft inner light */
   .glass {
     position: relative;
     background: var(--glass), color-mix(in srgb, var(--surface) 82%, transparent); /* readable even without blur */
@@ -72,6 +74,13 @@ p { text-wrap: pretty; }
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
+  }
+
+  /* Research boxes: lift with a soft glow in the theme color */
+  .research-card { box-shadow: var(--card-shadow); transition: transform .35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow .35s; }
+  .research-card:hover, .research-card:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--title-a) 55%, transparent), inset 0 1px 14px rgba(255, 255, 255, 0.08);
   }
 
   .title {
@@ -103,5 +112,7 @@ p { text-wrap: pretty; }
   [data-reveal="waiting"] { opacity: 0; transform: translateY(28px); }
   [data-reveal="shown"] { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
+
+@media (prefers-reduced-motion: reduce) { .research-card, .research-card:hover, .research-card:focus-within { transform: none; transition: none; } }
 
 @media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }

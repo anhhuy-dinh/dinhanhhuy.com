@@ -21,7 +21,6 @@ All text lives in `src/data/`:
 | `patents.ts` | Patents |
 | `service.ts` | Reviewing and volunteering |
 | `awards.ts` | Awards |
-| `projects.ts` | Kept for later, not shown on the site |
 
 - **Colors (light and dark):** top of `src/app/globals.css`
 - **Section order:** `src/app/page.tsx`, and the menu in `src/components/Nav.tsx`

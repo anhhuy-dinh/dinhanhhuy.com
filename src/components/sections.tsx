@@ -24,15 +24,18 @@ export function Research() {
     <section id="research" aria-labelledby="research-title" className="mx-auto max-w-content px-6 pb-14 md:px-10">
       <div className="border-t border-line pt-12">
         <h2 id="research-title" data-reveal className="title mb-8 text-h2 font-semibold">Selected research</h2>
-        <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {research.map(r => (
             <li key={r.title} data-reveal>
-              <h3 className="text-[17px] font-semibold leading-7 tracking-tight">
-                {r.href ? <a href={r.href} className="link">{r.title}</a> : r.title}
-              </h3>
-              <p className="mt-1 leading-7">{r.summary}</p>
-              <p className="mt-2 text-[15px] leading-7 text-muted">{r.status}</p>
-              {r.image && <Image src={r.image} alt={`Figure from the published paper: ${r.title}`} width={480} height={300} className="mt-4 h-auto w-full rounded-xl" />}
+              <article className="glass research-card flex h-full flex-col rounded-3xl p-6">
+                <h3 className="text-[17px] font-semibold leading-7 tracking-tight">
+                  {/* The link covers the whole box */}
+                  {r.href ? <a href={r.href} className="link before:absolute before:inset-0 before:rounded-3xl">{r.title}</a> : r.title}
+                </h3>
+                <p className="mt-2 leading-7">{r.summary}</p>
+                {r.image && <Image src={r.image} alt={`Figure from the published paper: ${r.title}`} width={480} height={300} className="mt-4 h-auto w-full rounded-xl" />}
+                <p className="mt-auto pt-5 text-[15px] leading-6 text-muted">{r.status}</p>
+              </article>
             </li>
           ))}
         </ul>

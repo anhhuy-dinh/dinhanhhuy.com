@@ -57,7 +57,7 @@ export const experience: Experience[] = [
     company: "InsCy Lab, University of Colorado Denver, USA",
     period: "08/2024 – Present",
     detail:
-      "Working on embedded AI projects for wearable devices, including EEG signal processing and current stimulation for taste perception classification, development of a novel low-friction glasses-free volumetric display, and research into new sensing mechanisms for exoskeleton systems.",
+      "Research on embedded AI and sensing for wearable devices and healthcare.",
   },
   {
     role: "Teaching Assistant",
@@ -75,7 +75,7 @@ export const experience: Experience[] = [
     company: "InsCy Lab, University of Colorado Denver, USA",
     period: "07/2023 – 08/2024",
     detail:
-      "Developed a novel 3D video conferencing system for immersive, glasses-free multi-participant meetings. Proposed a low-cost 3D volumetric display solution using a levitated and rapidly rotating LED matrix driven by magnetic levitation.",
+      "Worked on 3D video conferencing and display systems.",
   },
   {
     role: "Undergraduate Research Assistant",
