@@ -15,11 +15,11 @@ export function RichText({ segments }: { segments: TextSegment[] }) {
   );
 }
 
-// One topic, roughly one screen tall. Longer content simply scrolls.
-export function Section({ id, title, short = false, children }: { id: string; title: string; short?: boolean; children: ReactNode }) {
+// One topic, only as tall as its content
+export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`mx-auto flex max-w-content flex-col justify-center px-6 py-16 md:px-10 md:py-20 ${short ? "" : "md:min-h-[82vh]"}`}>
-      <h2 id={`${id}-title`} data-reveal className="title mb-8 w-max max-w-full text-h2 font-semibold md:mb-12">{title}</h2>
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-content px-6 py-12 md:px-10">
+      <h2 id={`${id}-title`} data-reveal className="title mb-8 w-max max-w-full text-h2 font-semibold">{title}</h2>
       {children}
     </section>
   );
@@ -28,7 +28,7 @@ export function Section({ id, title, short = false, children }: { id: string; ti
 // Date on the left, content on the right
 export function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
-    <div data-reveal className="grid gap-x-10 gap-y-1.5 border-t border-line py-5 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[160px_1fr]">
+    <div data-reveal className="grid gap-x-10 gap-y-1.5 border-t border-line py-5 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[200px_1fr]">
       <div className="text-[15px] leading-7 text-muted">{label}</div>
       <div className="min-w-0">{children}</div>
     </div>

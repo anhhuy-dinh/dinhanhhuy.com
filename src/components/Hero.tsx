@@ -19,7 +19,7 @@ function UpdateRow({ update }: { update: Update }) {
 
 export default function Hero() {
   return (
-    <section id="top" className="mx-auto scroll-mt-28 max-w-content px-6 pb-16 pt-8 md:px-10 md:pb-20">
+    <section id="top" className="mx-auto scroll-mt-28 max-w-content px-6 pb-12 pt-8 md:px-10">
       <div className="grid gap-y-8 md:grid-cols-[56%_44%]">
         <div className="self-center md:py-10 md:pr-8">
           <h1 className="text-hero font-semibold">Hi, I&apos;m <span className="title inline-block">Huy!</span></h1>

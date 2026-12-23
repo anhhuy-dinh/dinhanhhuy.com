@@ -22,8 +22,11 @@ export default function Nav() {
   useEffect(() => {
     const update = () => {
       const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
-      const passed = SECTIONS.filter(s => (document.getElementById(s.id)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight * 0.4);
-      setActive(atEnd ? SECTIONS[SECTIONS.length - 1].id : passed[passed.length - 1]?.id ?? "");
+      const top = (id: string) => document.getElementById(id)?.getBoundingClientRect().top ?? Infinity;
+      const passed = SECTIONS.filter(s => top(s.id) < 140); // just below the floating menu
+      // The last sections can't scroll up to the menu: at the page end, keep the one that was clicked
+      const clicked = SECTIONS.find(s => `#${s.id}` === window.location.hash && top(s.id) >= 0);
+      setActive(atEnd ? (clicked ?? SECTIONS[SECTIONS.length - 1]).id : passed[passed.length - 1]?.id ?? "");
     };
     update();
     window.addEventListener("scroll", update, { passive: true });

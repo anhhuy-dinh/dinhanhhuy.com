@@ -66,7 +66,7 @@ export function Publications() {
 
 export function Patents() {
   return (
-    <Section id="patents" title="Patents" short>
+    <Section id="patents" title="Patents">
       <div>
         {patents.map(p => (
           <Row key={p.title} label={p.status}>
