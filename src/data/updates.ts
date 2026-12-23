@@ -9,6 +9,22 @@ import type { Update } from "@/types";
 //   { text: "bold link", bold: true, href: "https://..." }
 const updates: Update[] = [
   {
+    date: "12/2026",
+    desc: ["Submitted a paper to ", { text: "MobiSys 2027", bold: true }, "."],
+  },
+  {
+    date: "11/2026",
+    desc: ["Submitted a paper to ", { text: "SenSys 2027", bold: true }, "."],
+  },
+  {
+    date: "09/2026",
+    desc: ["Volunteered at the ", { text: "Inaugural CEDC AI Summit", bold: true }, " held by the University of Colorado Denver."],
+  },
+  {
+    date: "08/2026",
+    desc: ["Volunteered at ", { text: "ACM SIGCOMM 2026", bold: true }, " held in Denver, CO, USA."],
+  },
+  {
     date: "04/2026",
     desc: [
       "Paper ",

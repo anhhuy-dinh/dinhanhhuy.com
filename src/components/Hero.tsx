@@ -6,7 +6,7 @@ import { tagline } from "@/data/about";
 import updates from "@/data/updates";
 import type { Update } from "@/types";
 
-const VISIBLE_UPDATES = 4;
+const VISIBLE_UPDATES = 5;
 
 function UpdateRow({ update }: { update: Update }) {
   return (
