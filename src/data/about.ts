@@ -61,10 +61,10 @@ export const experience: Experience[] = [
     company: "Department of Electrical Engineering, University of Colorado Denver, USA",
     period: "08/2024 – Present",
     courses: [
-      { name: "ELEC 3900: Circuit Design and Fabrication", terms: "Fall 2025, Fall 2026" },
-      { name: "ELEC 3520: IoT & Cyber-Physical Systems", terms: "Spring 2025, Spring 2026" },
-      { name: "ELEC 4727: Machine Vision", terms: "Fall 2025" },
-      { name: "ELEC 3817: Engineering Probability and Statistics", terms: "Fall 2024" },
+      { name: "ELEC 3900: Circuit Design and Fabrication", terms: "Fall'25, Fall'26" },
+      { name: "ELEC 3520: IoT & Cyber-Physical Systems", terms: "Spr'25, Spr'26" },
+      { name: "ELEC 4727: Machine Vision", terms: "Fall'25" },
+      { name: "ELEC 3817: Engineering Probability and Statistics", terms: "Fall'24" },
     ],
   },
   {

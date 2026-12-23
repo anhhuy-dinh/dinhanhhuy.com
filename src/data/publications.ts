@@ -14,7 +14,7 @@ const publications: Publication[] = [
   },
   {
     title: "OOKPIK: A Collection of Out-of-Context Image-Caption Pairs",
-    authors: "L. Pham, K. Nguyen, H. Dinh, T. Le, T. Nguyen, D. Tran, T. Tran, T. Dang-Nguyen",
+    authors: "L. Pham, K. Nguyen, H. Dinh, T. Le, T. Nguyen, D. Tran, T. Tran, T. Dang",
     venue: "International Conference on Multimedia Modeling (MMM)",
     year: "2024",
     href: "https://doi.org/10.1007/978-3-031-53302-0_10",
@@ -22,7 +22,7 @@ const publications: Publication[] = [
   {
     title: "Drone Detection Using Deep Neural Networks",
     authors: "H. Pham, H. Dinh, P. Thai, T. Nguyen, B. Nguyen",
-    venue: "International Conference on Intelligent Software Methodologies, Tools, and Techniques (SoMeT)",
+    venue: "SoMeT",
     year: "2022",
     href: "https://doi.org/10.3233/FAIA220280",
   },

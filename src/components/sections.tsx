@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { EntryHead, RichText, Section, Timeline, TimelineItem, TitleLink } from "@/components/ui";
+import { DATE_GRID, Entry, RichText, Section, Timeline, TimelineItem, TitleLink } from "@/components/ui";
 import { bio, education, experience, skillsGrouped } from "@/data/about";
 import awards from "@/data/awards";
 import patents from "@/data/patents";
@@ -43,18 +43,16 @@ export function Education() {
       <Timeline>
         {education.map(e => (
           <TimelineItem key={e.degree} current={e.period.endsWith("Present")}>
-            <EntryHead title={e.degree} date={e.period} />
-            <div className="mt-2 flex flex-col-reverse gap-5 sm:flex-row sm:justify-between">
-              <div>
-                <p>{e.school}</p>
-                <ul className="mt-2 space-y-1 text-[15px] text-muted">
-                  {e.detail.map((line, i) => <li key={i}><RichText segments={line} /></li>)}
-                </ul>
-              </div>
-              <div className="flex w-28 shrink-0 items-start sm:justify-end">
-                <Image src={e.logo} alt={`${e.school} logo`} width={e.logoWidth} height={110} className={`h-auto ${e.logoDark ? "logo-light-on-dark" : ""}`} style={{ width: e.logoWidth * 0.86 }} />
-              </div>
-            </div>
+            <Entry
+              title={e.degree}
+              date={e.period}
+              aside={<Image src={e.logo} alt={`${e.school} logo`} width={e.logoWidth} height={110} className={`h-auto self-start ${e.logoDark ? "logo-light-on-dark" : ""}`} style={{ width: e.logoWidth * 0.86 }} />}
+            >
+              <p className="mt-2">{e.school}</p>
+              <ul className="mt-2 space-y-1 text-[15px] text-muted">
+                {e.detail.map((line, i) => <li key={i}><RichText segments={line} /></li>)}
+              </ul>
+            </Entry>
           </TimelineItem>
         ))}
       </Timeline>
@@ -73,9 +71,10 @@ export function Publications() {
       <div className="space-y-8">
         {publications.map(p => (
           <div key={p.title} data-reveal>
-            <EntryHead title={<TitleLink href={p.href}>{p.title}</TitleLink>} date={p.year} />
-            <p className="mt-1 text-[15px] leading-6 text-muted"><Authors names={p.authors} /></p>
-            <p className="text-[15px] leading-6 text-muted">{p.venue}</p>
+            <Entry title={<TitleLink href={p.href}>{p.title}</TitleLink>} date={p.year}>
+              <p className="mt-1 text-[15px] leading-6 text-muted"><Authors names={p.authors} /></p>
+              <p className="text-[15px] leading-6 text-muted">{p.venue}</p>
+            </Entry>
           </div>
         ))}
       </div>
@@ -88,8 +87,9 @@ export function Patents() {
     <Section id="patents" title="Patents">
       {patents.map(p => (
         <div key={p.title} data-reveal>
-          <EntryHead title={p.title} date={p.status} />
-          <p className="text-[15px] leading-7 text-muted">{p.type}</p>
+          <Entry title={p.title} date={p.status}>
+            <p className="text-[15px] leading-7 text-muted">{p.type}</p>
+          </Entry>
         </div>
       ))}
     </Section>
@@ -102,14 +102,15 @@ export function Experience() {
       <Timeline>
         {experience.map(e => (
           <TimelineItem key={e.role} current={e.period.endsWith("Present")}>
-            <EntryHead title={e.role} date={e.period} />
-            <p className="text-[15px] leading-6 text-muted">{e.company}</p>
-            {e.detail && <p className="mt-3 leading-7">{e.detail}</p>}
+            <Entry title={e.role} date={e.period}>
+              <p className="text-[15px] leading-6 text-muted">{e.company}</p>
+              {e.detail && <p className="mt-3 leading-7">{e.detail}</p>}
+            </Entry>
             {e.courses && (
               <ul className="mt-3 space-y-2">
                 {e.courses.map(c => (
-                  <li key={c.name} className="flex flex-wrap justify-between gap-x-6">
-                    <span>{c.name}</span><span className="text-[15px] text-muted">{c.terms}</span>
+                  <li key={c.name} className={DATE_GRID}>
+                    <span>{c.name}</span><span className="block text-[15px] text-muted sm:text-right">{c.terms}</span>
                   </li>
                 ))}
               </ul>
@@ -125,8 +126,8 @@ function ServiceItems({ items }: { items: ServiceGroup["items"] }) {
   return (
     <ul className="space-y-2">
       {items.map(item => (
-        <li key={item.name + item.year} className="flex justify-between gap-8 leading-7">
-          <span>{item.name}</span><span className="shrink-0 text-[15px] text-muted">{item.year}</span>
+        <li key={item.name + item.year} className={`flex justify-between gap-8 leading-7 ${DATE_GRID}`}>
+          <span>{item.name}</span><span className="shrink-0 text-[15px] text-muted sm:text-right">{item.year}</span>
         </li>
       ))}
     </ul>
@@ -202,8 +203,9 @@ export function Awards() {
       <div className="space-y-7">
         {awards.map(a => (
           <div key={a.title} data-reveal>
-            <EntryHead title={<TitleLink href={a.href}>{a.title}</TitleLink>} date={a.year} />
-            <p className="text-[15px] leading-7 text-muted">{a.desc}</p>
+            <Entry title={<TitleLink href={a.href}>{a.title}</TitleLink>} date={a.year}>
+              <p className="text-[15px] leading-7 text-muted">{a.desc}</p>
+            </Entry>
           </div>
         ))}
       </div>

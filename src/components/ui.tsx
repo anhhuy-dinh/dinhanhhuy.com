@@ -44,14 +44,19 @@ export function TitleLink({ href, cover = false, children }: { href?: string; co
   );
 }
 
-// Entry title with its date on the right (under the title on phones)
-export function EntryHead({ title, date }: { title: ReactNode; date: string }) {
+// The right column is reserved for dates, so text never runs under them
+export const DATE_GRID = "sm:grid sm:grid-cols-[minmax(0,1fr)_150px] sm:gap-x-8";
+
+// One entry: title and text on the left, date (and optional logo) on the right. Stacked on phones.
+export function Entry({ title, date, aside, children }: { title: ReactNode; date: string; aside?: ReactNode; children?: ReactNode }) {
   return (
-    <div className="flex flex-col justify-between gap-x-8 sm:flex-row">
+    <div className={DATE_GRID}>
       <h3 className="text-[17px] font-semibold leading-7 tracking-tight">{title}</h3>
-      <p className="shrink-0 text-[15px] leading-7 text-muted">
+      <p className="text-[15px] leading-7 text-muted sm:text-right">
         {date.endsWith("Present") ? <>{date.slice(0, -"Present".length)}<span className="font-semibold text-ink">Present</span></> : date}
       </p>
+      {aside && <div className="mb-4 mt-2 flex sm:col-start-2 sm:mb-0 sm:justify-end">{aside}</div>}
+      <div className="min-w-0 sm:col-start-1 sm:row-start-2">{children}</div>
     </div>
   );
 }
