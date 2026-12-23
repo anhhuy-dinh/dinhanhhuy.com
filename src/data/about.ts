@@ -59,7 +59,14 @@ export const education: Education[] = [
 ];
 
 // ─── EDIT HERE: Work experience ──────────────────────────────────────────────
+// A period ending in "Present" gets the pulsing dot.
 export const experience: Experience[] = [
+  {
+    role: "Graduate Part-Time Instructor",
+    company: "Department of Electrical Engineering, University of Colorado Denver, USA",
+    period: "From 01/2027", // change to "01/2027 – Present" once it starts
+    courses: [{ name: "ELEC 3520: IoT & Cyber-Physical Systems", terms: "Spr'27" }],
+  },
   {
     role: "Graduate Research Assistant",
     company: "InsCy Lab, University of Colorado Denver, USA",
