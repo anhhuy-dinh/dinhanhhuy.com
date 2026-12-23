@@ -37,7 +37,11 @@ export default function ResearchGallery() {
             )}
             <div className={open ? "md:col-start-2" : "mt-auto"}>
               <p id="featured-abstract" hidden={!open} className="card-details mt-5 text-[15px] leading-[1.7] text-muted md:mt-3">{featured.abstract}</p>
-              <p className={`text-[15px] leading-6 text-link ${open ? "pt-4" : "pt-5"}`}>{featured.status}</p>
+              <p className={`text-[15px] leading-6 ${open ? "pt-4" : "pt-5"}`}>
+                <a href={featured.href} onClick={e => e.stopPropagation()} aria-label={`${featured.status}: read the ${featured.title} paper`} className="link whitespace-nowrap">
+                  {featured.status}<ArrowUpRight size={15} aria-hidden className="ml-0.5 inline-block align-[-2px]" />
+                </a>
+              </p>
             </div>
           </div>
         </article>
