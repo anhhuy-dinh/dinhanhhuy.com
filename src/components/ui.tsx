@@ -49,7 +49,9 @@ export function EntryHead({ title, date }: { title: ReactNode; date: string }) {
   return (
     <div className="flex flex-col justify-between gap-x-8 sm:flex-row">
       <h3 className="text-[17px] font-semibold leading-7 tracking-tight">{title}</h3>
-      <p className="shrink-0 text-[15px] leading-7 text-muted">{date}</p>
+      <p className="shrink-0 text-[15px] leading-7 text-muted">
+        {date.endsWith("Present") ? <>{date.slice(0, -"Present".length)}<span className="font-semibold text-ink">Present</span></> : date}
+      </p>
     </div>
   );
 }
