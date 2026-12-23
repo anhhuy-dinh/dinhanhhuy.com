@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Sora } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
@@ -38,6 +39,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <RevealOnScroll />
+        {/* Visitor counts, shown in the Vercel dashboard under Analytics. No cookies. */}
+        <Analytics />
       </body>
     </html>
   );
