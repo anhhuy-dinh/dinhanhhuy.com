@@ -33,7 +33,7 @@ export const education: Education[] = [
     period: "08/2024 – Present",
     detail: [["Advisor: Assistant Professor ", { text: "Nam Bui", href: "https://inscylab.org/NamBui" }]],
     logo: "/images/ucd-symbol.png",
-    logoWidth: 72,
+    logoWidth: 100,
   },
   {
     degree: "B.S. in Mathematics and Computer Science (Honors Program)",
@@ -45,7 +45,8 @@ export const education: Education[] = [
       ["Thesis: Survey Object Detection Methods for Drone Detection Problem"],
     ],
     logo: "/images/hcmus.png",
-    logoWidth: 98,
+    logoWidth: 128,
+    logoDark: true,
   },
 ];
 

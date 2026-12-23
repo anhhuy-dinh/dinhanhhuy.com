@@ -22,7 +22,8 @@ export interface Education {
   period: string;
   detail: TextSegment[][];
   logo: string;
-  logoWidth: number; // px, inside a 128px circle
+  logoWidth: number; // px, up to 128
+  logoDark?: boolean; // dark one-color logo: shown light in dark mode
 }
 
 export interface Experience {

@@ -23,9 +23,8 @@ export function Education() {
         {education.map(e => (
           <TimelineItem key={e.degree} date={e.period}>
             <div className="mt-3 flex flex-col gap-5 sm:flex-row sm:gap-8 md:mt-0">
-              {/* White circle: both logos are drawn for a white background */}
-              <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-white">
-                <Image src={e.logo} alt={`${e.school} logo`} width={e.logoWidth} height={96} className="h-auto" style={{ width: e.logoWidth }} />
+              <div className="flex w-32 shrink-0 items-start md:justify-center">
+                <Image src={e.logo} alt={`${e.school} logo`} width={e.logoWidth} height={110} className={`h-auto ${e.logoDark ? "logo-light-on-dark" : ""}`} style={{ width: e.logoWidth }} />
               </div>
               <div>
                 <h3 className="text-lg font-semibold leading-snug tracking-tight">{e.degree}</h3>
@@ -44,7 +43,7 @@ export function Education() {
 
 // Show Huy's own name in bold inside an author list
 function Authors({ names }: { names: string }) {
-  return <>{names.split(/(Huy Dinh)/).map((part, i) => part === "Huy Dinh" ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part)}</>;
+  return <>{names.split(/(H\. Dinh)/).map((part, i) => part === "H. Dinh" ? <strong key={i} className="font-semibold text-ink">{part}</strong> : part)}</>;
 }
 
 export function Publications() {
@@ -53,10 +52,11 @@ export function Publications() {
       <div>
         {publications.map(p => (
           <Row key={p.title} label={<><span className="font-semibold text-ink">{p.year}</span><br />{p.venueShort}</>}>
-            <h3 className="text-lg font-semibold leading-snug tracking-tight">{p.title}</h3>
-            <p className="mt-2 text-[15px] leading-7 text-muted"><Authors names={p.authors} /></p>
-            <p className="mt-1 text-[15px] leading-7">{p.venue}</p>
-            {p.href && <a href={p.href} aria-label={`Read the paper: ${p.title}`} className="link mt-1 inline-block py-2 text-[15px] font-semibold">Read paper</a>}
+            <h3 className="text-[17px] font-semibold leading-7 tracking-tight">
+              {p.href ? <a href={p.href} className="link-title">{p.title}</a> : p.title}
+            </h3>
+            <p className="mt-1 text-[15px] leading-6 text-muted"><Authors names={p.authors} /></p>
+            <p className="text-[15px] leading-6 text-muted">{p.venue}</p>
           </Row>
         ))}
       </div>
