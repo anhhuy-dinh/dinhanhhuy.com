@@ -14,8 +14,9 @@ export const metadata: Metadata = {
   icons: { icon: "/logo.svg", shortcut: "/logo.svg", apple: "/logo.svg" },
 };
 
-// Runs before first paint so the page never flashes the wrong theme
-const themeScript = `(()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t})()`;
+// Light by default; dark only if the visitor chose it with the theme button.
+// Runs before first paint so the page never flashes the wrong theme.
+const themeScript = `(()=>{let t;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.dataset.theme=t==="dark"?"dark":"light"})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
