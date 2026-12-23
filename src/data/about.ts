@@ -1,3 +1,4 @@
+import { Bot, Camera, Cpu, Radar, Watch } from "lucide-react";
 import type { Education, Experience, SkillGroup, TextSegment } from "@/types";
 
 export const EMAIL = "anh-huy.2.dinh@ucdenver.edu";
@@ -23,12 +24,13 @@ export const bio: TextSegment[][] = [
 ];
 
 // ─── EDIT HERE: Research interests ────────────────────────────────────────────
+// Icon: any icon name from https://lucide.dev/icons
 export const interests = [
-  "Intelligent Sensing Systems",
-  "Embedded & Edge AI",
-  "Wearable & Biomedical Sensing",
-  "Human–Robot Interaction",
-  "Computer Vision & Multimedia Systems",
+  { topic: "Intelligent Sensing Systems", Icon: Radar },
+  { topic: "Embedded & Edge AI", Icon: Cpu },
+  { topic: "Wearable & Biomedical Sensing", Icon: Watch },
+  { topic: "Human–Robot Interaction", Icon: Bot },
+  { topic: "Computer Vision & Multimedia Systems", Icon: Camera },
 ];
 
 // ─── EDIT HERE: Education ─────────────────────────────────────────────────────

@@ -12,7 +12,7 @@ import type { ServiceGroup } from "@/types";
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="band">
-      <div className="mx-auto grid max-w-content gap-x-5 gap-y-10 px-6 py-12 md:px-10 lg:grid-cols-[66fr_34fr]">
+      <div className="mx-auto grid max-w-content gap-x-5 gap-y-10 px-6 py-12 md:px-10 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex flex-col">
           <h2 id="about-title" data-reveal className="title mb-6 text-h2 font-semibold">About</h2>
           <div data-reveal className="grow">
@@ -24,11 +24,13 @@ export function About() {
         <div className="flex flex-col">
           <h2 data-reveal className="title mb-6 text-h2 font-semibold">Research interests</h2>
           <div data-reveal className="grow">
-            <ul className="glass frame flex h-full flex-col justify-between gap-y-4 rounded-3xl p-6 font-semibold leading-7 sm:p-7">
-              {interests.map(topic => (
-                <li key={topic} className="flex gap-3.5">
-                  <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[var(--title-a)]" />
-                  {topic}
+            <ul className="glass frame grid h-full content-between gap-x-6 gap-y-3 rounded-3xl p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-1">
+              {interests.map(({ topic, Icon }) => (
+                <li key={topic} className="flex items-center gap-3.5 font-semibold leading-6">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--title-a)_12%,transparent)] text-link">
+                    <Icon size={20} strokeWidth={1.8} aria-hidden />
+                  </span>
+                  <span className="text-balance">{topic}</span>
                 </li>
               ))}
             </ul>
