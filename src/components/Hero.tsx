@@ -32,7 +32,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="mt-14 grid gap-x-12 gap-y-6 border-t border-line pt-10 md:grid-cols-[220px_1fr]">
+      <div className="mt-14 grid gap-x-12 gap-y-6 md:grid-cols-[220px_1fr]">
         <h2 data-reveal className="title text-h2 font-semibold">Latest<br className="hidden md:block" /> updates</h2>
         <div data-reveal>
           <ul className="space-y-3">{updates.slice(0, VISIBLE_UPDATES).map(u => <UpdateRow key={u.date} update={u} />)}</ul>

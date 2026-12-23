@@ -21,8 +21,8 @@ export function About() {
 // Full width, unlike the other sections: one column per topic
 export function Research() {
   return (
-    <section id="research" aria-labelledby="research-title" className="mx-auto max-w-content px-6 pb-14 md:px-10">
-      <div className="border-t border-line pt-12">
+    <section id="research" aria-labelledby="research-title" className="band">
+      <div className="mx-auto max-w-content px-6 py-12 md:px-10">
         <h2 id="research-title" data-reveal className="title mb-8 text-h2 font-semibold">Selected research</h2>
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {research.map(r => (
@@ -169,22 +169,25 @@ export function Service() {
 export function Skills() {
   return (
     <Section id="skills" title="Skills">
-      <div className="space-y-8">
-        {skillsGrouped.map(g => (
-          <div key={g.group} data-reveal>
-            <h3 className="mb-3 border-b border-line pb-2 font-semibold">{g.group}</h3>
-            <ul className="flex flex-wrap gap-2">
-              {g.items.map(s => (
-                <li key={s.name} className="flex items-center gap-2 rounded-full bg-panel py-1.5 pl-2 pr-4 text-[15px]">
-                  {/* White dot behind the icon keeps dark logos visible in dark mode */}
-                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={s.icon} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
-                  </span>
-                  {s.name}
-                </li>
-              ))}
-            </ul>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {/* The first group is the longest, so it takes the full width */}
+        {skillsGrouped.map((g, i) => (
+          <div key={g.group} data-reveal className={i === 0 ? "sm:col-span-2" : ""}>
+            <div className="glass frame h-full rounded-3xl p-6">
+              <h3 className="mb-4 text-[17px] font-semibold leading-7 tracking-tight">{g.group}</h3>
+              <ul className="flex flex-wrap gap-x-5 gap-y-3">
+                {g.items.map(s => (
+                  <li key={s.name} className="flex items-center gap-2 text-[15px]">
+                    {/* White dot behind the icon keeps dark logos visible in dark mode */}
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={s.icon} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                    </span>
+                    {s.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         ))}
       </div>

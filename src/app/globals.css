@@ -8,6 +8,7 @@
 :root {
   color-scheme: light;
   --surface: #e9e8f8;
+  --surface-alt: #f2f1fc;
   --panel: #f7f6fd;
   --ink: #111217;
   --muted: #434654;
@@ -25,6 +26,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface: #111217;
+  --surface-alt: #191b23;
   --panel: #1e2029;
   --ink: #dfe5eb;
   --muted: #b1b7c2;
@@ -76,12 +78,18 @@ p { text-wrap: pretty; }
     pointer-events: none;
   }
 
+  .frame { box-shadow: var(--card-shadow); }
+
   /* Research boxes: lift with a soft glow in the theme color */
   .research-card { box-shadow: var(--card-shadow); transition: transform .35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow .35s; }
   .research-card:hover, .research-card:focus-within {
     transform: translateY(-6px);
     box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--title-a) 55%, transparent), inset 0 1px 14px rgba(255, 255, 255, 0.08);
   }
+
+  /* Every other section sits on a soft band with round corners, set in from the screen edges */
+  .band { background: var(--surface); }
+  .band:nth-of-type(even) { --surface: var(--surface-alt); clip-path: inset(0 clamp(8px, 1.6vw, 24px) round 36px); }
 
   .title {
     padding-bottom: 0.08em;

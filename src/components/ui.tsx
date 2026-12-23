@@ -18,8 +18,8 @@ export function RichText({ segments }: { segments: TextSegment[] }) {
 // Title on the left (stays in view while its content scrolls), content on the right
 export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-content px-6 pb-14 md:px-10">
-      <div className="grid gap-x-12 gap-y-7 border-t border-line pt-12 md:grid-cols-[220px_1fr]">
+    <section id={id} aria-labelledby={`${id}-title`} className="band">
+      <div className="mx-auto max-w-content px-6 py-12 md:px-10 grid gap-x-12 gap-y-7 md:grid-cols-[220px_1fr]">
         <div className="self-start md:sticky md:top-24">
           <h2 id={`${id}-title`} data-reveal className="title text-h2 font-semibold">{title}</h2>
         </div>
