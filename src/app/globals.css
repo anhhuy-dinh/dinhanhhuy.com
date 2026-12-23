@@ -82,6 +82,9 @@ p { text-wrap: pretty; }
   }
   .shape { background: var(--shape); }
 
+  /* Opaque ring in the page color, so the line never touches the dot */
+  .timeline-dot { background: var(--title-a); box-shadow: 0 0 0 5px var(--surface); }
+
   /* The logo file as a mask, so it follows the theme color */
   .logo-mark {
     width: 30px;

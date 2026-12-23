@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { RichText, Row, Section } from "@/components/ui";
+import { RichText, Row, Section, Timeline, TimelineItem } from "@/components/ui";
 import { bio, education, experience, skillsGrouped } from "@/data/about";
 import awards from "@/data/awards";
 import patents from "@/data/patents";
@@ -19,24 +19,25 @@ export function About() {
 export function Education() {
   return (
     <Section id="education" title="Education">
-      <div>
+      <Timeline>
         {education.map(e => (
-          <div key={e.degree} data-reveal className="grid items-center gap-x-12 gap-y-5 border-t border-line py-9 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[220px_1fr]">
-            {/* White tile: both logos are drawn for a white background */}
-            <div className="flex h-36 w-[220px] items-center justify-center rounded-2xl bg-white p-5">
-              <Image src={e.logo} alt={`${e.school} logo`} width={180} height={104} className="h-auto max-h-full w-auto max-w-full object-contain" />
+          <TimelineItem key={e.degree} date={e.period}>
+            <div className="mt-3 flex flex-col gap-5 sm:flex-row sm:gap-8 md:mt-0">
+              {/* White circle: both logos are drawn for a white background */}
+              <div className="flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-white">
+                <Image src={e.logo} alt={`${e.school} logo`} width={e.logoWidth} height={96} className="h-auto" style={{ width: e.logoWidth }} />
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold leading-snug tracking-tight">{e.degree}</h3>
+                <p className="mt-1">{e.school}</p>
+                <ul className="mt-3 space-y-1 text-[15px] text-muted">
+                  {e.detail.map((line, i) => <li key={i}><RichText segments={line} /></li>)}
+                </ul>
+              </div>
             </div>
-            <div>
-              <p className="text-[15px] text-muted">{e.period}</p>
-              <h3 className="mt-1 text-xl font-semibold leading-snug tracking-tight">{e.degree}</h3>
-              <p className="mt-1">{e.school}</p>
-              <ul className="mt-3 space-y-1 text-[15px] text-muted">
-                {e.detail.map((line, i) => <li key={i}><RichText segments={line} /></li>)}
-              </ul>
-            </div>
-          </div>
+          </TimelineItem>
         ))}
-      </div>
+      </Timeline>
     </Section>
   );
 }
@@ -81,9 +82,9 @@ export function Patents() {
 export function Experience() {
   return (
     <Section id="experience" title="Experience">
-      <div>
+      <Timeline>
         {experience.map(e => (
-          <Row key={e.role} label={e.period}>
+          <TimelineItem key={e.role} date={e.period}>
             <h3 className="text-lg font-semibold leading-snug tracking-tight">{e.role}</h3>
             <p className="mt-1 text-[15px] text-muted">{e.company}</p>
             {e.detail && <p className="mt-3 leading-7">{e.detail}</p>}
@@ -96,9 +97,9 @@ export function Experience() {
                 ))}
               </ul>
             )}
-          </Row>
+          </TimelineItem>
         ))}
-      </div>
+      </Timeline>
     </Section>
   );
 }

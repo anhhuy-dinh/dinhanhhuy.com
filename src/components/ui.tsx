@@ -34,3 +34,19 @@ export function Row({ label, children }: { label: ReactNode; children: ReactNode
     </div>
   );
 }
+
+// Vertical line with a dot per entry. Date on the left (above the content on phones).
+export function Timeline({ children }: { children: ReactNode }) {
+  return <ol>{children}</ol>;
+}
+
+export function TimelineItem({ date, children }: { date: string; children: ReactNode }) {
+  return (
+    <li data-reveal className="group relative pb-12 pl-9 last:pb-0 md:grid md:grid-cols-[160px_1fr] md:gap-x-20 md:pl-0">
+      <span aria-hidden className="absolute -bottom-2 left-[5px] top-2 w-0.5 bg-line group-last:hidden md:left-[199px]" />
+      <span aria-hidden className="timeline-dot absolute left-0 top-2 h-3 w-3 rounded-full md:left-[194px]" />
+      <p className="text-[15px] leading-7 text-muted">{date}</p>
+      <div className="min-w-0">{children}</div>
+    </li>
+  );
+}

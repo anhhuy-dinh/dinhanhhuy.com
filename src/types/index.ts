@@ -22,6 +22,7 @@ export interface Education {
   period: string;
   detail: TextSegment[][];
   logo: string;
+  logoWidth: number; // px, inside a 128px circle
 }
 
 export interface Experience {
