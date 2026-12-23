@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
+import Wordmark from "@/components/Wordmark";
 
 const SECTIONS = ["About", "Research", "Education", "Publications", "Patents", "Experience", "Service", "Skills", "Awards"].map(label => ({
   label,
@@ -49,9 +50,7 @@ export default function Nav() {
   return (
     <header className="sticky top-3 z-10 px-4 md:px-10">
       <div className="glass relative mx-auto flex h-16 max-w-[1080px] items-center gap-2 rounded-full pl-6 pr-3">
-        <a href="#top" className="mr-auto flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
-          <span className="logo-mark" aria-hidden /> Huy Dinh
-        </a>
+        <Wordmark />
         <nav
           id="site-nav"
           aria-label="Sections"

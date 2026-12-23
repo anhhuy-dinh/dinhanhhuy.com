@@ -146,14 +146,14 @@ p { text-wrap: pretty; }
 
   .timeline-dot[data-current="true"]::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); opacity: 0; }
 
-  /* The logo file as a mask, so it follows the theme color */
-  .logo-mark {
-    width: 30px;
-    height: 26px;
-    background: linear-gradient(120deg, var(--title-a), var(--title-b));
-    mask: url("/logo.svg") center / contain no-repeat;
-    -webkit-mask: url("/logo.svg") center / contain no-repeat;
-  }
+  /* Menu logo: closed it is the logo, open it spells the name (see Wordmark.tsx) */
+  .wordmark { display: block; width: 33px; height: 28px; transition: width .7s cubic-bezier(0.5, 0, 0.2, 1) .5s; }
+  .wordmark[data-open="true"] { width: 144px; transition-delay: 0s; }
+  .wordmark svg { width: auto; max-width: none; height: 28px; overflow: visible; }
+  .wordmark .slide { transition: transform .7s cubic-bezier(0.5, 0, 0.2, 1) .5s; }
+  .wordmark[data-open="true"] .slide { transform: translateX(968px); transition-delay: 0s; }
+  .wordmark .pen { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; opacity: 0; transition: stroke-dashoffset .2s ease-in var(--hide), opacity 0s linear calc(var(--hide) + .2s); }
+  .wordmark[data-open="true"] .pen { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset var(--time) ease-out var(--show), opacity 0s linear var(--show); }
 
   /* Theme button: show the icon of the theme you would switch to */
   .icon-sun { display: none; }
@@ -175,6 +175,6 @@ p { text-wrap: pretty; }
   [data-reveal="shown"] { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
 
-@media (prefers-reduced-motion: reduce) { .research-card, .research-card:hover, .research-card:focus-within, .notch-card, .notch-card:hover, .notch-card:focus-within { transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .wordmark, .wordmark *, .wordmark[data-open="true"], .wordmark[data-open="true"] * { transition: none !important; } .research-card, .research-card:hover, .research-card:focus-within, .notch-card, .notch-card:hover, .notch-card:focus-within { transform: none; transition: none; } }
 
 @media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
