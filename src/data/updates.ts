@@ -18,7 +18,7 @@ const updates: Update[] = [
   },
   {
     date: "09/2026",
-    desc: ["Volunteered at the ", { text: "Inaugural CEDC AI Summit", bold: true }, " held by the University of Colorado Denver."],
+    desc: ["Volunteered at the ", { text: "Inaugural CEDC AI Summit", bold: true }, " held by UCDenver."],
   },
   {
     date: "08/2026",
