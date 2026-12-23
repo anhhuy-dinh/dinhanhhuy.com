@@ -1,11 +1,14 @@
 "use client";
-// The logo in the menu. It opens once after the page loads, writes "huy dinh", and closes again.
-// Pointing at it, tabbing to it or tapping it plays it again.
+// The logo in the menu. It keeps opening to write "huy dinh" and closing again.
+// Pointing at it or tabbing to it keeps the name open. With reduced motion the name is simply shown.
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
-// Milliseconds: wait before the first run, and how long the name stays open (including the writing)
-const FIRST_RUN = 900;
-const STAY_OPEN = 4200;
+// Milliseconds, including the time the letters take to appear or disappear
+const FIRST_WAIT = 700;
+const OPEN_FOR = 4600;
+const CLOSED_FOR = 2800;
+
+const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // One pen stroke. show / hide: when it is written and erased, in seconds after opening / closing
 function Pen({ d, show, hide, time = 0.35 }: { d: string; show: number; hide: number; time?: number }) {
@@ -14,18 +17,25 @@ function Pen({ d, show, hide, time = 0.35 }: { d: string; show: number; hide: nu
 
 export default function Wordmark() {
   const [open, setOpen] = useState(false);
-  const timers = useRef<number[]>([]);
+  const timer = useRef(0); // 0 while the name is held open
 
-  const stop = () => { timers.current.forEach(clearTimeout); timers.current = []; };
-  const play = (delay = 0) => {
-    stop();
-    timers.current = [window.setTimeout(() => setOpen(true), delay), window.setTimeout(() => setOpen(false), delay + STAY_OPEN)];
+  const loop = (next: boolean, wait: number) => {
+    timer.current = window.setTimeout(() => {
+      setOpen(next);
+      loop(!next, next ? OPEN_FOR : CLOSED_FOR);
+    }, wait);
   };
-  const hold = (value: boolean) => { stop(); setOpen(value); };
+  const hold = () => { clearTimeout(timer.current); timer.current = 0; setOpen(true); };
+  const release = () => {
+    if (timer.current || reducedMotion()) return;
+    setOpen(false);
+    loop(true, CLOSED_FOR);
+  };
 
   useEffect(() => {
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) play(FIRST_RUN);
-    return stop;
+    if (reducedMotion()) setOpen(true);
+    else loop(true, FIRST_WAIT);
+    return () => clearTimeout(timer.current);
   }, []);
 
   return (
@@ -33,11 +43,10 @@ export default function Wordmark() {
       href="#top"
       aria-label="Huy Dinh, back to top"
       className="mr-auto flex min-h-11 items-center"
-      onPointerEnter={e => { if (e.pointerType === "mouse") hold(true); }}
-      onPointerLeave={e => { if (e.pointerType === "mouse") hold(false); }}
-      onFocus={e => { if (e.currentTarget.matches(":focus-visible")) hold(true); }}
-      onBlur={() => hold(false)}
-      onClick={() => play()}
+      onPointerEnter={e => { if (e.pointerType === "mouse") hold(); }}
+      onPointerLeave={e => { if (e.pointerType === "mouse") release(); }}
+      onFocus={e => { if (e.currentTarget.matches(":focus-visible")) hold(); }}
+      onBlur={release}
     >
       <span className="wordmark" data-open={open} aria-hidden>
         {/* Drawn in the coordinates of public/logo.svg: line 66 wide, curves of radius 115, x-height 210, baseline 507 */}
