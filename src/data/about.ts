@@ -12,7 +12,7 @@ export const tagline = {
 export const bio: TextSegment[][] = [
   [
     "I'm a Ph.D. student in Electrical Engineering at the University of Colorado Denver, advised by Professor ",
-    { text: "Nam Bui", href: "https://inscylab.org/NamBui" },
+    { text: "Nam Bui", href: "https://inscylab.org/nambui/" },
     " in the ",
     { text: "InsCy Lab", href: "https://inscylab.org" },
     ". My research focuses on active sensing and embedded AI for remote healthcare and rehabilitation. I combine custom hardware design, signal processing, and efficient on-device AI to develop sensing systems for home-based pulmonary monitoring, neural decoding of taste perception, and remote physical interaction.",
@@ -28,7 +28,7 @@ export const education: Education[] = [
     degree: "Ph.D. in Electrical Engineering",
     school: "University of Colorado Denver, USA",
     period: "08/2024 – Present",
-    detail: [["Advisor: Assistant Professor ", { text: "Nam Bui", href: "https://inscylab.org/NamBui" }]],
+    detail: [["Advisor: Assistant Professor ", { text: "Nam Bui", href: "https://inscylab.org/nambui/" }]],
     logo: "/images/ucd-symbol.png",
     logoWidth: 100,
   },
@@ -37,7 +37,7 @@ export const education: Education[] = [
     school: "Ho Chi Minh City University of Science, Vietnam",
     period: "2018 – 2022",
     detail: [
-      ["Advisor: Associate Professor Binh Nguyen"],
+      ["Advisor: Associate Professor ", { text: "Binh Nguyen", href: "https://sites.google.com/site/ntbinhpolytechnique/home" }],
       ["GPA 9.21/10, ranked 5th in department"],
       ["Thesis: Survey Object Detection Methods for Drone Detection Problem"],
     ],
