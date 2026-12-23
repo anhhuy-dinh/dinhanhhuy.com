@@ -28,9 +28,7 @@ export function Research() {
               <h3 className="text-lg font-semibold leading-7 tracking-tight"><TitleLink href={r.href} cover>{r.title}</TitleLink></h3>
               <p className="mt-2 leading-7">{r.summary}</p>
               {r.image && <Image src={r.image} alt={`Figure from the published paper: ${r.title}`} width={480} height={300} className="mt-4 h-auto w-full rounded-xl" />}
-              <p className="mt-auto pt-5 text-[15px] leading-6 text-muted">
-                {r.href ? <span className="published">{r.status}</span> : r.status}
-              </p>
+              <p className={`mt-auto pt-5 text-[15px] leading-6 ${r.href ? "text-link" : "text-muted"}`}>{r.status}</p>
             </article>
           </li>
         ))}
