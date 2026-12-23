@@ -7,7 +7,6 @@ export interface Publication {
   title: string;
   authors: string;
   venue: string;
-  venueShort: string;
   year: string;
   href?: string;
 }

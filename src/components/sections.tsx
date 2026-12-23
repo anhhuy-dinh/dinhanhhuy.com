@@ -73,7 +73,7 @@ export function Publications() {
       <div className="space-y-8">
         {publications.map(p => (
           <div key={p.title} data-reveal>
-            <EntryHead title={<TitleLink href={p.href}>{p.title}</TitleLink>} date={`${p.venueShort} ${p.year}`} />
+            <EntryHead title={<TitleLink href={p.href}>{p.title}</TitleLink>} date={p.year} />
             <p className="mt-1 text-[15px] leading-6 text-muted"><Authors names={p.authors} /></p>
             <p className="text-[15px] leading-6 text-muted">{p.venue}</p>
           </div>
