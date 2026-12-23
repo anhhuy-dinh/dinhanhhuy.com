@@ -15,13 +15,10 @@ export const bio: TextSegment[][] = [
     { text: "Nam Bui", href: "https://inscylab.org/NamBui" },
     " in the ",
     { text: "InsCy Lab", href: "https://inscylab.org" },
-    ".",
+    ". My research focuses on active sensing and embedded AI for remote healthcare and rehabilitation. I combine custom hardware design, signal processing, and efficient on-device AI to develop sensing systems for home-based pulmonary monitoring, neural decoding of taste perception, and remote physical interaction.",
   ],
   [
-    "I build sensing systems for home-based pulmonary monitoring, neural decoding of taste perception, and remote physical interaction. My work combines custom hardware, signal processing, and efficient on-device AI.",
-  ],
-  [
-    "Before Denver, I studied Mathematics and Computer Science at Ho Chi Minh City University of Science. Outside the lab, I enjoy photography, sketching, and cooking.",
+    "Before joining CU Denver, I spent a year as a research intern at the InsCy Lab, working on 3D video conferencing and display systems. I earned my B.S. in Mathematics and Computer Science through the Honors Program at Ho Chi Minh City University of Science, graduating with high distinction and ranking fifth in my department. During my undergraduate studies, I worked at the AISIA Research Lab on computer vision and multimedia forensics.",
   ],
 ];
 
