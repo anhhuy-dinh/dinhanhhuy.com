@@ -1,15 +1,20 @@
-import type { ResearchTopic } from "@/types";
+import type { FeaturedResearch, ResearchTopic } from "@/types";
 
 // ─── EDIT HERE: Selected research ────────────────────────────────────────────
-// Unpublished work: broad topic only. No methods, devices, results or pictures.
-// image (optional): only for published work, e.g. "/images/echovision.jpg"
+// Large box: published work only
+export const featured: FeaturedResearch = {
+  title: "EchoVision",
+  subtitle: "Hybrid NPU-CPU Assistive Navigation",
+  abstract:
+    "Real-time assistive navigation on mobile edge devices is challenging because transformer-based vision models are difficult to deploy on INT8 NPUs. We present EchoVision, an edge-only auditory navigation system that combines NPU-accelerated YOLOv8n object detection with a hybrid NPU-CPU implementation of EfficientViT-SAM on a Raspberry Pi 5 and Hailo-8 accelerator. The system partitions EfficientViT-SAM by running CNN stages on the NPU while executing attention and mask decoding on the CPU.",
+  status: "Published, EIFCom 2026",
+  href: "https://doi.org/10.1145/3812836.3814756",
+  videoId: "6R0Zaqve3Oc", // the part after "v=" in the YouTube address
+  cover: "/images/echovision-video.jpg",
+};
+
+// Small boxes. Unpublished work: broad topic only. No methods, devices, results or pictures.
 const research: ResearchTopic[] = [
-  {
-    title: "Assistive navigation",
-    summary: "Vision models that run in real time on small devices.",
-    status: "Published, EIFCom 2026",
-    href: "https://doi.org/10.1145/3812836.3814756",
-  },
   { title: "Lung health at home", summary: "Sensing systems for home-based pulmonary monitoring.", status: "Ongoing" },
   { title: "Taste perception", summary: "Neural decoding of how people perceive taste.", status: "Ongoing" },
   { title: "Remote interaction", summary: "Physical interaction at a distance, with robotics and 3D telepresence.", status: "Ongoing" },

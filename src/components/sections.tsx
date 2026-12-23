@@ -1,11 +1,12 @@
 import { PlayCircle } from "lucide-react";
 import Image from "next/image";
+import VideoPlayer from "@/components/VideoPlayer";
 import { DATE_GRID, Entry, RichText, Section, Timeline, TimelineItem, TitleLink } from "@/components/ui";
 import { bio, education, experience, skillsGrouped } from "@/data/about";
 import awards from "@/data/awards";
 import patents from "@/data/patents";
 import publications from "@/data/publications";
-import research from "@/data/research";
+import research, { featured } from "@/data/research";
 import service from "@/data/service";
 import type { ServiceGroup } from "@/types";
 
@@ -22,14 +23,24 @@ export function About() {
 export function Research() {
   return (
     <Section id="research" title="Selected research" wide>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <article data-reveal className="mb-5">
+        <div className="glass research-card grid items-center gap-x-9 gap-y-6 rounded-3xl p-5 sm:p-7 md:grid-cols-[46fr_54fr]">
+          <VideoPlayer id={featured.videoId} title={`${featured.title}: ${featured.subtitle}`} cover={featured.cover} />
+          <div>
+            <h3 className="text-[22px] font-semibold leading-8 tracking-tight"><TitleLink href={featured.href}>{featured.title}</TitleLink></h3>
+            <p className="font-semibold leading-7">{featured.subtitle}</p>
+            <p className="mt-3 text-[15px] leading-[1.7] text-muted">{featured.abstract}</p>
+            <p className="mt-4 text-[15px] leading-6 text-link">{featured.status}</p>
+          </div>
+        </div>
+      </article>
+      <ul className="grid gap-5 md:grid-cols-3">
         {research.map(r => (
           <li key={r.title} data-reveal>
             <article className="glass research-card flex h-full flex-col rounded-3xl p-6">
-              <h3 className="text-lg font-semibold leading-7 tracking-tight"><TitleLink href={r.href} cover>{r.title}</TitleLink></h3>
+              <h3 className="text-lg font-semibold leading-7 tracking-tight">{r.title}</h3>
               <p className="mt-2 leading-7">{r.summary}</p>
-              {r.image && <Image src={r.image} alt={`Figure from the published paper: ${r.title}`} width={480} height={300} className="mt-4 h-auto w-full rounded-xl" />}
-              <p className={`mt-auto pt-5 text-[15px] leading-6 ${r.href ? "text-link" : "text-muted"}`}>{r.status}</p>
+              <p className="mt-auto pt-5 text-[15px] leading-6 text-muted">{r.status}</p>
             </article>
           </li>
         ))}

@@ -39,10 +39,14 @@ export interface ServiceGroup { group: string; items: { name: string; year: stri
 export interface SkillItem { name: string; icon: string }
 export interface SkillGroup { group: string; items: SkillItem[] }
 
-export interface ResearchTopic {
+export interface ResearchTopic { title: string; summary: string; status: string }
+
+export interface FeaturedResearch {
   title: string;
-  summary: string;
+  subtitle: string;
+  abstract: string;
   status: string;
-  href?: string;
-  image?: string; // published work only
+  href: string;
+  videoId: string;
+  cover: string;
 }

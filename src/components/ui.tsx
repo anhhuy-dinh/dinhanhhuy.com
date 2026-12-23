@@ -32,11 +32,11 @@ export function Section({ id, title, wide = false, children }: { id: string; tit
 }
 
 // Linked title: normal text color, with a small colored arrow
-export function TitleLink({ href, cover = false, children }: { href?: string; cover?: boolean; children: string }) {
+export function TitleLink({ href, children }: { href?: string; children: string }) {
   if (!href) return <>{children}</>;
   const cut = children.lastIndexOf(" ") + 1;
   return (
-    <a href={href} className={`title-link ${cover ? "before:absolute before:inset-0 before:rounded-3xl" : ""}`}>
+    <a href={href} className="title-link">
       {children.slice(0, cut)}
       {/* Keeps the arrow on the same line as the last word */}
       <span className="whitespace-nowrap">{children.slice(cut)}<ArrowUpRight size={18} aria-hidden className="title-arrow ml-0.5 inline-block align-[-3px]" /></span>
