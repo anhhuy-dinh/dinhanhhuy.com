@@ -9,6 +9,10 @@ import type { Update } from "@/types";
 //   { text: "bold link", bold: true, href: "https://..." }
 const updates: Update[] = [
   {
+    date: "01/2027",
+    desc: ["Teaching ", { text: "ELEC 3520: IoT & Cyber-Physical Systems", bold: true }, " as a Graduate Part-Time Instructor at UCDenver."],
+  },
+  {
     date: "12/2026",
     desc: ["Submitted a paper to ", { text: "ACM MobiSys 2027", bold: true }, "."],
   },
