@@ -10,7 +10,7 @@ import type { Update } from "@/types";
 const updates: Update[] = [
   {
     date: "01/2027",
-    desc: ["Teaching ", { text: "ELEC 3520: IoT & Cyber-Physical Systems", bold: true }, " as a Graduate Part-Time Instructor at UCDenver."],
+    desc: ["Teaching ", { text: "ELEC 3520: IoT & Cyber-Physical Systems", bold: true }, " as a Graduate Part-Time Instructor at the Electrical Engineering Dept, UCDenver."],
   },
   {
     date: "12/2026",
