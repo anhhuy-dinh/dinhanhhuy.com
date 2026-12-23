@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { EntryHead, RichText, Section, Timeline, TimelineItem } from "@/components/ui";
+import { EntryHead, RichText, Section, Timeline, TimelineItem, TitleLink } from "@/components/ui";
 import { bio, education, experience, skillsGrouped } from "@/data/about";
 import awards from "@/data/awards";
 import patents from "@/data/patents";
@@ -18,29 +18,24 @@ export function About() {
   );
 }
 
-// Full width, unlike the other sections: one column per topic
 export function Research() {
   return (
-    <section id="research" aria-labelledby="research-title" className="band">
-      <div className="mx-auto max-w-content px-6 py-12 md:px-10">
-        <h2 id="research-title" data-reveal className="title mb-8 text-h2 font-semibold">Selected research</h2>
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {research.map(r => (
-            <li key={r.title} data-reveal>
-              <article className="glass research-card flex h-full flex-col rounded-3xl p-6">
-                <h3 className="text-[17px] font-semibold leading-7 tracking-tight">
-                  {/* The link covers the whole box */}
-                  {r.href ? <a href={r.href} className="link before:absolute before:inset-0 before:rounded-3xl">{r.title}</a> : r.title}
-                </h3>
-                <p className="mt-2 leading-7">{r.summary}</p>
-                {r.image && <Image src={r.image} alt={`Figure from the published paper: ${r.title}`} width={480} height={300} className="mt-4 h-auto w-full rounded-xl" />}
-                <p className="mt-auto pt-5 text-[15px] leading-6 text-muted">{r.status}</p>
-              </article>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
+    <Section id="research" title="Selected research" wide>
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {research.map(r => (
+          <li key={r.title} data-reveal>
+            <article className="glass research-card flex h-full flex-col rounded-3xl p-6">
+              <h3 className="text-lg font-semibold leading-7 tracking-tight"><TitleLink href={r.href} cover>{r.title}</TitleLink></h3>
+              <p className="mt-2 leading-7">{r.summary}</p>
+              {r.image && <Image src={r.image} alt={`Figure from the published paper: ${r.title}`} width={480} height={300} className="mt-4 h-auto w-full rounded-xl" />}
+              <p className="mt-auto pt-5 text-[15px] leading-6 text-muted">
+                {r.href ? <span className="published">{r.status}</span> : r.status}
+              </p>
+            </article>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -49,7 +44,7 @@ export function Education() {
     <Section id="education" title="Education">
       <Timeline>
         {education.map(e => (
-          <TimelineItem key={e.degree}>
+          <TimelineItem key={e.degree} current={e.period.endsWith("Present")}>
             <EntryHead title={e.degree} date={e.period} />
             <div className="mt-2 flex flex-col-reverse gap-5 sm:flex-row sm:justify-between">
               <div>
@@ -80,7 +75,7 @@ export function Publications() {
       <div className="space-y-8">
         {publications.map(p => (
           <div key={p.title} data-reveal>
-            <EntryHead title={p.href ? <a href={p.href} className="link">{p.title}</a> : p.title} date={`${p.venueShort} ${p.year}`} />
+            <EntryHead title={<TitleLink href={p.href}>{p.title}</TitleLink>} date={`${p.venueShort} ${p.year}`} />
             <p className="mt-1 text-[15px] leading-6 text-muted"><Authors names={p.authors} /></p>
             <p className="text-[15px] leading-6 text-muted">{p.venue}</p>
           </div>
@@ -108,7 +103,7 @@ export function Experience() {
     <Section id="experience" title="Experience">
       <Timeline>
         {experience.map(e => (
-          <TimelineItem key={e.role}>
+          <TimelineItem key={e.role} current={e.period.endsWith("Present")}>
             <EntryHead title={e.role} date={e.period} />
             <p className="text-[15px] leading-6 text-muted">{e.company}</p>
             {e.detail && <p className="mt-3 leading-7">{e.detail}</p>}
@@ -166,22 +161,30 @@ export function Service() {
   );
 }
 
+// On a computer, boxes in a row have the same number of icon rows, so none looks half empty
+const SKILL_LAYOUT = [
+  { box: "lg:col-span-5", icons: "sm:grid-cols-3 lg:grid-cols-5" },
+  { box: "lg:col-span-3", icons: "sm:grid-cols-3" },
+  { box: "lg:col-span-2", icons: "sm:grid-cols-3 lg:grid-cols-2" },
+  { box: "lg:col-span-3", icons: "sm:grid-cols-3 lg:grid-cols-2" },
+  { box: "lg:col-span-2", icons: "sm:grid-cols-3 lg:grid-cols-2" },
+];
+
 export function Skills() {
   return (
-    <Section id="skills" title="Skills">
-      <div className="grid gap-5 sm:grid-cols-2">
-        {/* The first group is the longest, so it takes the full width */}
+    <Section id="skills" title="Skills" wide>
+      <div className="grid gap-5 lg:grid-cols-5">
         {skillsGrouped.map((g, i) => (
-          <div key={g.group} data-reveal className={i === 0 ? "sm:col-span-2" : ""}>
+          <div key={g.group} data-reveal className={SKILL_LAYOUT[i]?.box}>
             <div className="glass frame h-full rounded-3xl p-6">
-              <h3 className="mb-4 text-[17px] font-semibold leading-7 tracking-tight">{g.group}</h3>
-              <ul className="flex flex-wrap gap-x-5 gap-y-3">
+              <h3 className="mb-4 text-lg font-semibold leading-7 tracking-tight">{g.group}</h3>
+              <ul className={`grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-4 ${SKILL_LAYOUT[i]?.icons ?? ""}`}>
                 {g.items.map(s => (
-                  <li key={s.name} className="flex items-center gap-2 text-[15px]">
+                  <li key={s.name} className="flex items-center gap-2 text-sm leading-5 sm:gap-2.5 sm:text-[15px]">
                     {/* White dot behind the icon keeps dark logos visible in dark mode */}
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
+                    <span className="flex h-7 w-7 shrink-0 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.icon} alt="" width={18} height={18} className="h-[18px] w-[18px] object-contain" />
+                      <img src={s.icon} alt="" width={20} height={20} className="h-5 w-5 object-contain" />
                     </span>
                     {s.name}
                   </li>
@@ -201,7 +204,7 @@ export function Awards() {
       <div className="space-y-7">
         {awards.map(a => (
           <div key={a.title} data-reveal>
-            <EntryHead title={a.href ? <a href={a.href} className="link">{a.title}</a> : a.title} date={a.year} />
+            <EntryHead title={<TitleLink href={a.href}>{a.title}</TitleLink>} date={a.year} />
             <p className="text-[15px] leading-7 text-muted">{a.desc}</p>
           </div>
         ))}

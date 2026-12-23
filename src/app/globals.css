@@ -16,6 +16,9 @@
   --title-a: #1f5fae;
   --title-b: #4583cd;
   --link: #1f5fae;
+  --accent: #ee9a7b;
+  --accent-bg: #f5b69e;
+  --accent-ink: #111217;
   --card-shadow: 0 12px 32px -20px rgba(50, 70, 130, 0.3);
   --mark: #ee9a7b;
   --shape: linear-gradient(150deg, #8db9f0 15%, #c3c4f2 55%, #f5b69e 100%);
@@ -34,6 +37,9 @@
   --title-a: #ef233c;
   --title-b: #ff6573;
   --link: #ff6573;
+  --accent: #ff6573;
+  --accent-bg: #4a1a26;
+  --accent-ink: #ffc2c8;
   --card-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.6);
   --mark: #ef233c;
   --shape: linear-gradient(150deg, #ef233c 25%, #7d1024 100%);
@@ -52,6 +58,15 @@ p { text-wrap: pretty; }
   /* Links: color only, no underline */
   .link { color: var(--link); transition: color .2s; }
   .link:hover { color: var(--ink); }
+
+  /* Linked titles: text color, small colored arrow */
+  .title-link { transition: color .2s; }
+  .title-arrow { color: var(--link); transition: transform .2s; }
+  .title-link:hover { color: var(--link); }
+  .title-link:hover .title-arrow { transform: translate(2px, -2px); }
+
+  /* Label for published work */
+  .published { display: inline-block; border-radius: 999px; background: var(--accent-bg); color: var(--accent-ink); padding: 2px 12px; margin-left: -4px; font-size: 14px; }
 
   /* Dark one-color logos turn light in dark mode */
   [data-theme="dark"] .logo-light-on-dark { filter: grayscale(1) invert(1) brightness(1.15); }
@@ -99,6 +114,9 @@ p { text-wrap: pretty; }
 
   /* Opaque ring in the page color, so the line never touches the dot */
   .timeline-dot { background: var(--title-a); box-shadow: 0 0 0 5px var(--surface); }
+
+  /* Current position: accent color with a soft ring */
+  .timeline-dot[data-current="true"] { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 30%, var(--surface)), 0 0 0 7px var(--surface); }
 
   /* The logo file as a mask, so it follows the theme color */
   .logo-mark {

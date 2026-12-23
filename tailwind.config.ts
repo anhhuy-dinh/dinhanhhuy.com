@@ -16,8 +16,8 @@ const config: Config = {
       },
       fontFamily: { sans: ["var(--font-sora)", "Arial", "sans-serif"] },
       fontSize: {
-        hero: ["clamp(2.75rem,5.4vw,4.75rem)", { lineHeight: "1.04", letterSpacing: "-0.055em" }],
-        h2: ["1.85rem", { lineHeight: "1.2", letterSpacing: "-0.04em" }],
+        hero: ["clamp(3rem,6.6vw,6rem)", { lineHeight: "1.04", letterSpacing: "-0.055em" }],
+        h2: ["2.1rem", { lineHeight: "1.2", letterSpacing: "-0.04em" }],
       },
       maxWidth: { content: "1160px" },
     },
