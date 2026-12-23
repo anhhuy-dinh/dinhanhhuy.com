@@ -1,3 +1,4 @@
+import { PlayCircle } from "lucide-react";
 import Image from "next/image";
 import { DATE_GRID, Entry, RichText, Section, Timeline, TimelineItem, TitleLink } from "@/components/ui";
 import { bio, education, experience, skillsGrouped } from "@/data/about";
@@ -74,6 +75,11 @@ export function Publications() {
             <Entry title={<TitleLink href={p.href}>{p.title}</TitleLink>} date={p.year}>
               <p className="mt-1 text-[15px] leading-6 text-muted"><Authors names={p.authors} /></p>
               <p className="text-[15px] leading-6 text-muted">{p.venue}</p>
+              {p.video && (
+                <a href={p.video} aria-label={`Watch the video: ${p.title}`} className="link mt-1 inline-flex items-center gap-1.5 text-[15px] leading-7">
+                  <PlayCircle size={17} aria-hidden /> Watch video
+                </a>
+              )}
             </Entry>
           </div>
         ))}

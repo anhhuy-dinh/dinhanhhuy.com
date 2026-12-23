@@ -2,6 +2,7 @@ import type { Publication } from "@/types";
 
 // ─── EDIT HERE: Publications (newest first) ──────────────────────
 // href: link to the paper. The title links to it; leave it out for a plain title.
+// video (optional): adds a "Watch video" link.
 // venue: full name with the short name in brackets; only the short name if it doesn't fit on one line.
 // authors: one initial (given name) + family name. "H. Dinh" is shown in bold.
 const publications: Publication[] = [
@@ -11,6 +12,7 @@ const publications: Publication[] = [
     venue: "EIFCom, co-located with ACM MobiSys",
     year: "2026",
     href: "https://doi.org/10.1145/3812836.3814756",
+    video: "https://www.youtube.com/watch?v=6R0Zaqve3Oc",
   },
   {
     title: "OOKPIK: A Collection of Out-of-Context Image-Caption Pairs",

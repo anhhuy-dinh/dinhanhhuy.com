@@ -25,6 +25,14 @@ const updates: Update[] = [
     desc: ["Volunteered at ", { text: "ACM SIGCOMM 2026", bold: true }, " held in Denver, CO, USA."],
   },
   {
+    date: "06/2026",
+    desc: ["Presented ", { text: "EchoVision", bold: true }, " at EIFCom 2026 (", { text: "watch video", href: "https://www.youtube.com/watch?v=6R0Zaqve3Oc" }, ")."],
+  },
+  {
+    date: "05/2026",
+    desc: [{ text: "EchoVision", bold: true }, " is published at EIFCom 2026 (", { text: "read paper", href: "https://doi.org/10.1145/3812836.3814756" }, ")."],
+  },
+  {
     date: "04/2026",
     desc: [
       "Paper ",
