@@ -14,7 +14,7 @@ All text lives in `src/data/`:
 
 | File | What it holds |
 |---|---|
-| `about.ts` | First screen, About, Education, Experience (with teaching), Skills |
+| `about.ts` | First screen, About, Research interests, Education, Experience (with teaching), Skills |
 | `research.ts` | Selected research: one card that opens to a video and abstract (published work only), plus simple cards (unpublished work as broad topics only) |
 | `updates.ts` | Latest updates, newest first (the first 5 show, the rest are under "Earlier updates") |
 | `publications.ts` | Papers; `href` links the title to the paper; write authors as one initial + family name |

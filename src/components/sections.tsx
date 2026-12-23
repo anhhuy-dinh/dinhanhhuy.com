@@ -1,20 +1,41 @@
 import Image from "next/image";
 import ResearchGallery from "@/components/ResearchGallery";
 import { DATE_GRID, Entry, RichText, Section, Timeline, TimelineItem, TitleLink } from "@/components/ui";
-import { bio, education, experience, skillsGrouped } from "@/data/about";
+import { bio, education, experience, interests, skillsGrouped } from "@/data/about";
 import awards from "@/data/awards";
 import patents from "@/data/patents";
 import publications from "@/data/publications";
 import service from "@/data/service";
 import type { ServiceGroup } from "@/types";
 
+// Two frames side by side, each under its own title. Stacked on tablets and phones.
 export function About() {
   return (
-    <Section id="about" title="About">
-      <div className="space-y-5 leading-7">
-        {bio.map((paragraph, i) => <p key={i} data-reveal><RichText segments={paragraph} /></p>)}
+    <section id="about" aria-labelledby="about-title" className="band">
+      <div className="mx-auto grid max-w-content gap-x-5 gap-y-10 px-6 py-12 md:px-10 lg:grid-cols-[66fr_34fr]">
+        <div className="flex flex-col">
+          <h2 id="about-title" data-reveal className="title mb-6 text-h2 font-semibold">About</h2>
+          <div data-reveal className="grow">
+            <div className="glass frame h-full space-y-5 rounded-3xl p-6 leading-7 sm:p-7">
+              {bio.map((paragraph, i) => <p key={i}><RichText segments={paragraph} /></p>)}
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-col">
+          <h2 data-reveal className="title mb-6 text-h2 font-semibold">Research interests</h2>
+          <div data-reveal className="grow">
+            <ul className="glass frame flex h-full flex-col justify-between gap-y-4 rounded-3xl p-6 font-semibold leading-7 sm:p-7">
+              {interests.map(topic => (
+                <li key={topic} className="flex gap-3.5">
+                  <span aria-hidden className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[var(--title-a)]" />
+                  {topic}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 

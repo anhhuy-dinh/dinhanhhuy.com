@@ -22,6 +22,15 @@ export const bio: TextSegment[][] = [
   ],
 ];
 
+// ─── EDIT HERE: Research interests ────────────────────────────────────────────
+export const interests = [
+  "Intelligent Sensing Systems",
+  "Embedded & Edge AI",
+  "Wearable & Biomedical Sensing",
+  "Human–Robot Interaction",
+  "Computer Vision & Multimedia Systems",
+];
+
 // ─── EDIT HERE: Education ─────────────────────────────────────────────────────
 export const education: Education[] = [
   {
