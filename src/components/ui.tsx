@@ -15,38 +15,41 @@ export function RichText({ segments }: { segments: TextSegment[] }) {
   );
 }
 
-// One topic, only as tall as its content
+// Title on the left (stays in view while its content scrolls), content on the right
 export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-content px-6 py-12 md:px-10">
-      <h2 id={`${id}-title`} data-reveal className="title mb-8 w-max max-w-full text-h2 font-semibold">{title}</h2>
-      {children}
+    <section id={id} aria-labelledby={`${id}-title`} className="mx-auto max-w-content px-6 pb-14 md:px-10">
+      <div className="grid gap-x-12 gap-y-7 border-t border-line pt-12 md:grid-cols-[220px_1fr]">
+        <div className="self-start md:sticky md:top-24">
+          <h2 id={`${id}-title`} data-reveal className="title text-h2 font-semibold">{title}</h2>
+        </div>
+        <div className="min-w-0 md:pt-1">{children}</div>
+      </div>
     </section>
   );
 }
 
-// Date on the left, content on the right
-export function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
+// Entry title with its date on the right (under the title on phones)
+export function EntryHead({ title, date }: { title: ReactNode; date: string }) {
   return (
-    <div data-reveal className="grid gap-x-10 gap-y-1.5 border-t border-line py-5 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[200px_1fr]">
-      <div className="text-[15px] leading-7 text-muted">{label}</div>
-      <div className="min-w-0">{children}</div>
+    <div className="flex flex-col justify-between gap-x-8 sm:flex-row">
+      <h3 className="text-[17px] font-semibold leading-7 tracking-tight">{title}</h3>
+      <p className="shrink-0 text-[15px] leading-7 text-muted">{date}</p>
     </div>
   );
 }
 
-// Vertical line with a dot per entry. Date on the left (above the content on phones).
+// Vertical line with a dot per entry
 export function Timeline({ children }: { children: ReactNode }) {
   return <ol>{children}</ol>;
 }
 
-export function TimelineItem({ date, children }: { date: string; children: ReactNode }) {
+export function TimelineItem({ children }: { children: ReactNode }) {
   return (
-    <li data-reveal className="group relative pb-9 pl-9 last:pb-0 md:grid md:grid-cols-[160px_1fr] md:gap-x-20 md:pl-0">
-      <span aria-hidden className="absolute -bottom-2 left-[5px] top-2 w-0.5 bg-line group-last:hidden md:left-[199px]" />
-      <span aria-hidden className="timeline-dot absolute left-0 top-2 h-3 w-3 rounded-full md:left-[194px]" />
-      <p className="text-[15px] leading-7 text-muted">{date}</p>
-      <div className="min-w-0">{children}</div>
+    <li data-reveal className="group relative pb-10 pl-9 last:pb-0">
+      <span aria-hidden className="absolute -bottom-2 left-[5px] top-2 w-0.5 bg-line group-last:hidden" />
+      <span aria-hidden className="timeline-dot absolute left-0 top-2 h-3 w-3 rounded-full" />
+      {children}
     </li>
   );
 }

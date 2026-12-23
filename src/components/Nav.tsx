@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
-const SECTIONS = ["About", "Education", "Publications", "Patents", "Experience", "Service", "Skills", "Awards"].map(label => ({
+const SECTIONS = ["About", "Research", "Education", "Publications", "Patents", "Experience", "Service", "Skills", "Awards"].map(label => ({
   label,
   id: label.toLowerCase(),
 }));

@@ -10,7 +10,7 @@ const VISIBLE_UPDATES = 4;
 
 function UpdateRow({ update }: { update: Update }) {
   return (
-    <li className="grid gap-x-8 border-t border-line py-4 md:grid-cols-[110px_1fr]">
+    <li className="grid gap-x-6 md:grid-cols-[80px_1fr]">
       <span className="text-[15px] leading-7 text-muted">{update.date}</span>
       <p className="leading-7"><RichText segments={update.desc} /></p>
     </li>
@@ -32,13 +32,15 @@ export default function Hero() {
         </div>
       </div>
 
-      <h2 data-reveal className="title mb-5 mt-14 w-max text-[clamp(1.5rem,2.2vw,1.9rem)] font-semibold tracking-[-0.035em]">Latest updates</h2>
-      <div data-reveal>
-      <ul>{updates.slice(0, VISIBLE_UPDATES).map(u => <UpdateRow key={u.date} update={u} />)}</ul>
-      <details className="group border-t border-line">
-        <summary className="link w-max cursor-pointer list-none py-4 text-[15px] font-semibold group-open:hidden [&::-webkit-details-marker]:hidden">Earlier updates</summary>
-        <ul className="[&>li:first-child]:border-t-0">{updates.slice(VISIBLE_UPDATES).map(u => <UpdateRow key={u.date} update={u} />)}</ul>
-      </details>
+      <div className="mt-14 grid gap-x-12 gap-y-6 border-t border-line pt-10 md:grid-cols-[220px_1fr]">
+        <h2 data-reveal className="title text-h2 font-semibold">Latest<br className="hidden md:block" /> updates</h2>
+        <div data-reveal>
+          <ul className="space-y-3">{updates.slice(0, VISIBLE_UPDATES).map(u => <UpdateRow key={u.date} update={u} />)}</ul>
+          <details className="group mt-3">
+            <summary className="link w-max cursor-pointer list-none py-1.5 text-[15px] group-open:hidden [&::-webkit-details-marker]:hidden">Earlier updates</summary>
+            <ul className="space-y-3">{updates.slice(VISIBLE_UPDATES).map(u => <UpdateRow key={u.date} update={u} />)}</ul>
+          </details>
+        </div>
       </div>
     </section>
   );

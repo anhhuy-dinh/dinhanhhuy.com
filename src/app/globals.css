@@ -15,6 +15,7 @@
   --title-a: #1f5fae;
   --title-b: #4583cd;
   --link: #1f5fae;
+  --photo: #d6d8f0;
   --mark: #ee9a7b;
   --shape: linear-gradient(150deg, #8db9f0 15%, #c3c4f2 55%, #f5b69e 100%);
   --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3));
@@ -31,6 +32,7 @@
   --title-a: #ef233c;
   --title-b: #ff6573;
   --link: #ff6573;
+  --photo: #1e2029;
   --mark: #ef233c;
   --shape: linear-gradient(150deg, #ef233c 25%, #7d1024 100%);
   --glass: linear-gradient(135deg, rgba(223, 229, 235, 0.12), rgba(223, 229, 235, 0.035));
@@ -76,10 +78,7 @@ p { text-wrap: pretty; }
 
   .title {
     padding-bottom: 0.08em;
-    background: linear-gradient(100deg, var(--title-a), var(--title-b));
-    background-clip: text;
-    -webkit-background-clip: text;
-    color: transparent;
+    color: var(--title-a);
   }
   .shape { background: var(--shape); }
 

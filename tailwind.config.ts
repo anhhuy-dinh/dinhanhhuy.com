@@ -13,11 +13,12 @@ const config: Config = {
         muted: "var(--muted)",
         line: "var(--line)",
         mark: "var(--mark)",
+        photo: "var(--photo)",
       },
       fontFamily: { sans: ["var(--font-sora)", "Arial", "sans-serif"] },
       fontSize: {
         hero: ["clamp(2.75rem,5.4vw,4.75rem)", { lineHeight: "1.04", letterSpacing: "-0.055em" }],
-        h2: ["clamp(2.1rem,3.6vw,3.1rem)", { lineHeight: "1.12", letterSpacing: "-0.045em" }],
+        h2: ["1.85rem", { lineHeight: "1.2", letterSpacing: "-0.04em" }],
       },
       maxWidth: { content: "1160px" },
     },
