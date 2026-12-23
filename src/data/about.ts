@@ -4,7 +4,7 @@ export const EMAIL = "anh-huy.2.dinh@ucdenver.edu";
 
 // ─── EDIT HERE: First screen ──────────────────────────────────────────────────
 export const tagline = {
-  role: "PhD student in Electrical Engineering at the University of Colorado Denver",
+  role: "PhD student in Electrical Engineering",
   summary: "I work on active sensing and embedded AI for remote healthcare and rehabilitation.",
 };
 
