@@ -63,7 +63,7 @@ export default function Nav() {
               href={`#${s.id}`}
               onClick={() => setOpen(false)}
               aria-current={active === s.id ? "location" : undefined}
-              className={`py-3 lg:text-sm ${active === s.id ? "link text-ink" : "text-muted hover:text-ink"}`}
+              className={`py-3 lg:text-sm ${active === s.id ? "link" : "text-muted hover:text-ink"}`}
             >
               {s.label}
             </a>

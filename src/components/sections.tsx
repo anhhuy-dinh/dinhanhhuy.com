@@ -53,7 +53,7 @@ export function Publications() {
         {publications.map(p => (
           <Row key={p.title} label={<><span className="font-semibold text-ink">{p.year}</span><br />{p.venueShort}</>}>
             <h3 className="text-[17px] font-semibold leading-7 tracking-tight">
-              {p.href ? <a href={p.href} className="link-title">{p.title}</a> : p.title}
+              {p.href ? <a href={p.href} className="link">{p.title}</a> : p.title}
             </h3>
             <p className="mt-1 text-[15px] leading-6 text-muted"><Authors names={p.authors} /></p>
             <p className="text-[15px] leading-6 text-muted">{p.venue}</p>
