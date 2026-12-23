@@ -18,9 +18,9 @@ export function RichText({ segments }: { segments: TextSegment[] }) {
 // One topic, roughly one screen tall. Longer content simply scrolls.
 export function Section({ id, title, short = false, children }: { id: string; title: string; short?: boolean; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className={`mx-auto flex max-w-content flex-col justify-center px-4 py-14 md:px-10 md:py-16 ${short ? "" : "md:min-h-[82vh]"}`}>
-      <h2 id={`${id}-title`} data-reveal className="title mb-6 w-max max-w-full text-h2 font-semibold md:mb-8">{title}</h2>
-      <div data-reveal className="glass rounded-[28px] p-6 md:p-10">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className={`mx-auto flex max-w-content flex-col justify-center px-6 py-16 md:px-10 md:py-20 ${short ? "" : "md:min-h-[82vh]"}`}>
+      <h2 id={`${id}-title`} data-reveal className="title mb-8 w-max max-w-full text-h2 font-semibold md:mb-12">{title}</h2>
+      {children}
     </section>
   );
 }

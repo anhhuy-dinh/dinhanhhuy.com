@@ -132,7 +132,7 @@ export function Skills() {
             <h3 className="mb-3 border-b border-line pb-2 font-semibold">{g.group}</h3>
             <ul className="flex flex-wrap gap-2">
               {g.items.map(s => (
-                <li key={s.name} className="flex items-center gap-2 glass-chip rounded-full py-1.5 pl-2 pr-4 text-[15px]">
+                <li key={s.name} className="flex items-center gap-2 rounded-full bg-panel py-1.5 pl-2 pr-4 text-[15px]">
                   {/* White dot behind the icon keeps dark logos visible in dark mode */}
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}

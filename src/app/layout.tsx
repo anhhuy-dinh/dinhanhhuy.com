@@ -24,7 +24,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        <div className="backdrop" aria-hidden />
         <Nav />
         <main>{children}</main>
         <Footer />
