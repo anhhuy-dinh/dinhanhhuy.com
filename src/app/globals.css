@@ -95,6 +95,16 @@ p { text-wrap: pretty; }
     box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--title-a) 55%, transparent), inset 0 1px 14px rgba(255, 255, 255, 0.08);
   }
 
+  /* Round arrow in the corner of a research card */
+  .card-toggle {
+    display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 999px;
+    border: 1.5px solid color-mix(in srgb, var(--link) 45%, transparent); color: var(--link);
+    transition: background-color .25s, color .25s;
+  }
+  .card-toggle svg { transition: transform .35s; }
+  .card-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .research-card:hover .card-toggle, .card-toggle:focus-visible { background: var(--link); color: var(--surface); }
+
   /* Every other section sits on a soft band with round corners, set in from the screen edges */
   .band { background: var(--surface); }
   .band:nth-of-type(even) { --surface: var(--surface-alt); clip-path: inset(0 clamp(8px, 1.6vw, 24px) round 36px); }
@@ -138,6 +148,8 @@ p { text-wrap: pretty; }
     from { transform: scale(1); opacity: 0.6; }
     75%, to { transform: scale(3); opacity: 0; }
   }
+  .card-details { animation: card-details .45s ease-out; }
+  @keyframes card-details { from { opacity: 0; transform: translateY(10px); } }
   [data-reveal="waiting"] { opacity: 0; transform: translateY(28px); }
   [data-reveal="shown"] { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }

@@ -1,7 +1,7 @@
 import type { FeaturedResearch, ResearchTopic } from "@/types";
 
 // ─── EDIT HERE: Selected research ────────────────────────────────────────────
-// Large box: published work only
+// Opens to a large card with video and abstract: published work only
 export const featured: FeaturedResearch = {
   title: "EchoVision",
   subtitle: "Hybrid NPU-CPU Assistive Navigation",
@@ -13,7 +13,7 @@ export const featured: FeaturedResearch = {
   cover: "/images/echovision-video.jpg",
 };
 
-// Small boxes. Unpublished work: broad topic only. No methods, devices, results or pictures.
+// The summary shows when the card is opened. Unpublished work: broad topic only. No methods, devices, results or pictures.
 const research: ResearchTopic[] = [
   { title: "Lung health at home", summary: "Sensing systems for home-based pulmonary monitoring.", status: "Ongoing" },
   { title: "Taste perception", summary: "Neural decoding of how people perceive taste.", status: "Ongoing" },
