@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Huy Dinh",
   description:
     "Huy Dinh is a PhD student in Electrical Engineering at the University of Colorado Denver, working on active sensing and embedded AI for remote healthcare and rehabilitation.",
-  icons: { icon: "/logo.svg", shortcut: "/logo.svg", apple: "/logo.svg" },
+  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/favicon.svg" },
 };
 
 // Light by default; dark only if the visitor chose it with the theme button.
