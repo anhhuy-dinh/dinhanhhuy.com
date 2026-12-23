@@ -24,7 +24,7 @@ All text lives in `src/data/`:
 
 - **Colors (light and dark):** top of `src/app/globals.css`
 - **Section order:** `src/app/page.tsx`, and the menu in `src/components/Nav.tsx`
-- **CV:** replace `public/cv.pdf`
+- **CV:** replace `public/Huy_CV.pdf`
 - **Portrait and logos:** `public/images/`
 
 Old page addresses such as `/about` redirect to the matching section (`next.config.ts`).

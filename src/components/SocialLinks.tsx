@@ -7,7 +7,7 @@ const LINKS = [
   { label: "GitHub", href: "https://github.com/anhhuy-dinh", Icon: FiGithub },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/anh-huy-dinh-534364250/", Icon: FiLinkedin },
   { label: "Google Scholar", href: "https://scholar.google.com/citations?user=4biuKawAAAAJ", Icon: SiGooglescholar },
-  { label: "CV", href: "/cv.pdf", Icon: FiFileText },
+  { label: "CV", href: "/Huy_CV.pdf", Icon: FiFileText },
 ];
 
 export default function SocialLinks() {
