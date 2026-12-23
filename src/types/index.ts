@@ -9,7 +9,6 @@ export interface Publication {
   venue: string;
   year: string;
   href?: string;
-  video?: string;
 }
 
 export interface Patent { title: string; type: string; status: string }
