@@ -14,7 +14,7 @@ const publications: Publication[] = [
   },
   {
     title: "OOKPIK: A Collection of Out-of-Context Image-Caption Pairs",
-    authors: "K.-L. Pham, M.-K. Nguyen-Nhat, H. Dinh, Q.-T. Le, M.-T. Nguyen, A.-D. Tran, M.-T. Tran, D.-T. Dang-Nguyen",
+    authors: "K. L. Pham, M. K. Nguyen-Nhat, H. Dinh, Q. T. Le, M. T. Nguyen, A. D. Tran, M. T. Tran, D. T. Dang-Nguyen",
     venue: "30th International Conference on Multimedia Modeling",
     venueShort: "MMM",
     year: "2024",
