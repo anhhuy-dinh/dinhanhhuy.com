@@ -1,7 +1,14 @@
 import type { Award } from "@/types";
 
 // ─── EDIT HERE: Awards & Recognition ─────────────────────────────────────────
+// href (optional): link on the title, such as a certificate page
 const awards: Award[] = [
+  {
+    title: "Technical Lead, NSF I-Corps National Teams Program",
+    year: "2025",
+    desc: "Completed the Fall 2025 cohort with an in-ear blood pressure monitoring project.",
+    href: "https://www.credly.com/go/1AFxgB6j3Pf0A40Do7jdlQ",
+  },
   {
     title: "Certificate of Merit for Graduation with High Distinction",
     year: "2022",

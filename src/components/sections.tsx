@@ -156,7 +156,9 @@ export function Awards() {
       <div>
         {awards.map(a => (
           <Row key={a.title} label={a.year}>
-            <h3 className="text-lg font-semibold leading-snug tracking-tight">{a.title}</h3>
+            <h3 className="text-lg font-semibold leading-snug tracking-tight">
+              {a.href ? <a href={a.href} className="link">{a.title}</a> : a.title}
+            </h3>
             <p className="mt-2 leading-7 text-muted">{a.desc}</p>
           </Row>
         ))}

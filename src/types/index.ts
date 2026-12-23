@@ -14,7 +14,7 @@ export interface Publication {
 
 export interface Patent { title: string; type: string; status: string }
 
-export interface Award { title: string; year: string; desc: string }
+export interface Award { title: string; year: string; desc: string; href?: string }
 
 export interface Education {
   degree: string;

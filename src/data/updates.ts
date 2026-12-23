@@ -9,16 +9,6 @@ import type { Update } from "@/types";
 //   { text: "bold link", bold: true, href: "https://..." }
 const updates: Update[] = [
   {
-    date: "06/2026",
-    desc: [
-      "Submitted our systematic review on ",
-      { text: "Exoskeleton Evaluation in Aging Workforces", bold: true },
-      " to the ",
-      { text: "Applied Ergonomics Journal", bold: true },
-      ".",
-    ],
-  },
-  {
     date: "04/2026",
     desc: [
       "Paper ",
