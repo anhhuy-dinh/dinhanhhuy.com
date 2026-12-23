@@ -27,8 +27,10 @@ export default function Hero() {
           <p className="mb-7 max-w-[32em] leading-7">{tagline.summary}</p>
           <SocialLinks />
         </div>
-        <div className="flex w-4/5 items-end justify-self-end overflow-hidden rounded-[28px] rounded-tl-[100%] shape pt-4 md:w-full">
-          <Image src={portrait} alt="Portrait of Huy Dinh, smiling and wearing amber glasses" priority sizes="(min-width: 768px) 580px, 80vw" className="h-auto w-full" />
+        {/* The portrait sits on top of the soft shape, so the head can rise above it */}
+        <div className="relative w-4/5 justify-self-end md:w-full">
+          <div aria-hidden className="shape absolute inset-x-0 bottom-0 top-[13%] rounded-[36px] rounded-tl-[100%]" />
+          <Image src={portrait} alt="Portrait of Huy Dinh, smiling and wearing amber glasses" priority sizes="(min-width: 768px) 580px, 80vw" className="portrait relative h-auto w-full" />
         </div>
       </div>
 

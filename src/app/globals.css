@@ -110,7 +110,9 @@ p { text-wrap: pretty; }
     padding-bottom: 0.08em;
     color: var(--title-a);
   }
-  .shape { background: var(--shape); }
+  .shape { background: var(--shape); filter: blur(16px); }
+  /* Fades the lower edge of the photo into the shape */
+  .portrait { mask-image: linear-gradient(#000 80%, transparent 99%); -webkit-mask-image: linear-gradient(#000 80%, transparent 99%); }
 
   /* Opaque ring in the page color, so the line never touches the dot */
   .timeline-dot { background: var(--title-a); box-shadow: 0 0 0 5px var(--surface); }
