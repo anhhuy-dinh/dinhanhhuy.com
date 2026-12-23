@@ -2,14 +2,15 @@ import Image from "next/image";
 import { RichText, Row, Section } from "@/components/ui";
 import { bio, education, experience, skillsGrouped } from "@/data/about";
 import awards from "@/data/awards";
+import patents from "@/data/patents";
 import publications from "@/data/publications";
 import service from "@/data/service";
 
 export function About() {
   return (
     <Section id="about" title="About">
-      <div className="max-w-[44rem] space-y-5 leading-7">
-        {bio.map((paragraph, i) => <p key={i}><RichText segments={paragraph} /></p>)}
+      <div className="space-y-5 leading-7">
+        {bio.map((paragraph, i) => <p key={i} data-reveal><RichText segments={paragraph} /></p>)}
       </div>
     </Section>
   );
@@ -20,7 +21,7 @@ export function Education() {
     <Section id="education" title="Education">
       <div>
         {education.map(e => (
-          <div key={e.degree} className="grid items-center gap-x-12 gap-y-5 border-t border-line py-9 first:border-t-0 first:pt-0 md:grid-cols-[220px_1fr]">
+          <div key={e.degree} data-reveal className="grid items-center gap-x-12 gap-y-5 border-t border-line py-9 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-[220px_1fr]">
             {/* White tile: both logos are drawn for a white background */}
             <div className="flex h-36 w-[220px] items-center justify-center rounded-2xl bg-white p-5">
               <Image src={e.logo} alt={`${e.school} logo`} width={180} height={104} className="h-auto max-h-full w-auto max-w-full object-contain" />
@@ -52,9 +53,24 @@ export function Publications() {
         {publications.map(p => (
           <Row key={p.title} label={<><span className="font-semibold text-ink">{p.year}</span><br />{p.venueShort}</>}>
             <h3 className="text-lg font-semibold leading-snug tracking-tight">{p.title}</h3>
-            {p.authors && <p className="mt-2 text-[15px] leading-7 text-muted"><Authors names={p.authors} /></p>}
+            <p className="mt-2 text-[15px] leading-7 text-muted"><Authors names={p.authors} /></p>
             <p className="mt-1 text-[15px] leading-7">{p.venue}</p>
             {p.href && <a href={p.href} aria-label={`Read the paper: ${p.title}`} className="link mt-1 inline-block py-2 text-[15px] font-semibold">Read paper</a>}
+          </Row>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+export function Patents() {
+  return (
+    <Section id="patents" title="Patents" short>
+      <div>
+        {patents.map(p => (
+          <Row key={p.title} label={p.status}>
+            <h3 className="text-lg font-semibold leading-snug tracking-tight">{p.title}</h3>
+            <p className="mt-1 text-[15px] leading-7">{p.type}</p>
           </Row>
         ))}
       </div>
@@ -70,9 +86,9 @@ export function Experience() {
           <Row key={e.role} label={e.period}>
             <h3 className="text-lg font-semibold leading-snug tracking-tight">{e.role}</h3>
             <p className="mt-1 text-[15px] text-muted">{e.company}</p>
-            {e.detail && <p className="mt-3 max-w-[44rem] leading-7">{e.detail}</p>}
+            {e.detail && <p className="mt-3 leading-7">{e.detail}</p>}
             {e.courses && (
-              <ul className="mt-3 max-w-[44rem] space-y-2">
+              <ul className="mt-3 space-y-2">
                 {e.courses.map(c => (
                   <li key={c.name} className="flex flex-wrap justify-between gap-x-6">
                     <span>{c.name}</span><span className="text-[15px] text-muted">{c.terms}</span>
@@ -112,11 +128,11 @@ export function Skills() {
     <Section id="skills" title="Skills">
       <div className="space-y-8">
         {skillsGrouped.map(g => (
-          <div key={g.group}>
+          <div key={g.group} data-reveal>
             <h3 className="mb-3 border-b border-line pb-2 font-semibold">{g.group}</h3>
             <ul className="flex flex-wrap gap-2">
               {g.items.map(s => (
-                <li key={s.name} className="flex items-center gap-2 rounded-full bg-panel py-1.5 pl-2 pr-4 text-[15px]">
+                <li key={s.name} className="flex items-center gap-2 glass-chip rounded-full py-1.5 pl-2 pr-4 text-[15px]">
                   {/* White dot behind the icon keeps dark logos visible in dark mode */}
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -140,7 +156,7 @@ export function Awards() {
         {awards.map(a => (
           <Row key={a.title} label={a.year}>
             <h3 className="text-lg font-semibold leading-snug tracking-tight">{a.title}</h3>
-            <p className="mt-2 max-w-[44rem] leading-7 text-muted">{a.desc}</p>
+            <p className="mt-2 leading-7 text-muted">{a.desc}</p>
           </Row>
         ))}
       </div>

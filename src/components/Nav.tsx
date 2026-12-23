@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 
-const SECTIONS = ["About", "Education", "Publications", "Experience", "Service", "Skills", "Awards"].map(label => ({
+const SECTIONS = ["About", "Education", "Publications", "Patents", "Experience", "Service", "Skills", "Awards"].map(label => ({
   label,
   id: label.toLowerCase(),
 }));
@@ -41,18 +41,18 @@ export default function Nav() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const iconButton = "flex h-11 w-11 items-center justify-center rounded-xl hover:bg-panel";
+  const iconButton = "flex h-11 w-11 items-center justify-center rounded-full hover:bg-panel";
 
   return (
-    <header className="sticky top-0 z-10 bg-surface">
-      <div className="mx-auto flex h-[72px] max-w-content items-center gap-2 px-6 md:px-10">
+    <header className="sticky top-3 z-10 px-4 md:px-10">
+      <div className="glass relative mx-auto flex h-16 max-w-[1080px] items-center gap-2 rounded-full pl-6 pr-3">
         <a href="#top" className="mr-auto flex min-h-11 items-center gap-2.5 text-lg font-semibold tracking-tight">
           <span className="logo-mark" aria-hidden /> Huy Dinh
         </a>
         <nav
           id="site-nav"
           aria-label="Sections"
-          className={`${open ? "grid" : "hidden"} absolute inset-x-0 top-full grid-cols-2 gap-x-6 border-b border-line bg-surface px-6 pb-5 lg:static lg:mr-3 lg:flex lg:gap-6 lg:border-0 lg:p-0`}
+          className={`${open ? "grid" : "hidden"} absolute inset-x-0 top-[calc(100%+8px)] grid-cols-2 gap-x-6 rounded-3xl border border-line bg-surface px-6 py-3 lg:static lg:mr-2 lg:flex lg:gap-5 lg:border-0 lg:bg-transparent lg:p-0`}
         >
           {SECTIONS.map(s => (
             <a

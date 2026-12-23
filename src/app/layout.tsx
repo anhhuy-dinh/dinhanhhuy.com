@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Sora } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import RevealOnScroll from "@/components/RevealOnScroll";
 import "./globals.css";
 
 const sora = Sora({ subsets: ["latin", "latin-ext"], variable: "--font-sora" });
@@ -23,9 +24,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
+        <div className="backdrop" aria-hidden />
         <Nav />
         <main>{children}</main>
         <Footer />
+        <RevealOnScroll />
       </body>
     </html>
   );

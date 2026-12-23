@@ -5,12 +5,14 @@ export interface Update { date: string; desc: TextSegment[] }
 
 export interface Publication {
   title: string;
-  authors?: string;
+  authors: string;
   venue: string;
   venueShort: string;
-  year: string; // or "Patent"
+  year: string;
   href?: string;
 }
+
+export interface Patent { title: string; type: string; status: string }
 
 export interface Award { title: string; year: string; desc: string }
 

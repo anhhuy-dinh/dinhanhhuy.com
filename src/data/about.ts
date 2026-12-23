@@ -30,14 +30,14 @@ export const education: Education[] = [
   {
     degree: "Ph.D. in Electrical Engineering",
     school: "University of Colorado Denver, USA",
-    period: "August 2024 to present",
+    period: "08/2024 – Present",
     detail: [["Advisor: Assistant Professor ", { text: "Nam Bui", href: "https://inscylab.org/NamBui" }]],
     logo: "/images/ucd.png",
   },
   {
     degree: "B.S. in Mathematics and Computer Science (Honors Program)",
     school: "Ho Chi Minh City University of Science, Vietnam",
-    period: "2018 to 2022",
+    period: "2018 – 2022",
     detail: [
       ["Advisor: Associate Professor Binh Nguyen"],
       ["GPA 9.21/10, ranked 5th in department"],
@@ -52,14 +52,14 @@ export const experience: Experience[] = [
   {
     role: "Graduate Research Assistant",
     company: "InsCy Lab, University of Colorado Denver, USA",
-    period: "August 2024 to present",
+    period: "08/2024 – Present",
     detail:
       "Working on embedded AI projects for wearable devices, including EEG signal processing and current stimulation for taste perception classification, development of a novel low-friction glasses-free volumetric display, and research into new sensing mechanisms for exoskeleton systems.",
   },
   {
     role: "Teaching Assistant",
     company: "Department of Electrical Engineering, University of Colorado Denver, USA",
-    period: "August 2024 to present",
+    period: "08/2024 – Present",
     courses: [
       { name: "ELEC 3900: Circuit Design and Fabrication", terms: "Fall 2025, Fall 2026" },
       { name: "ELEC 3520: IoT & Cyber-Physical Systems", terms: "Spring 2025, Spring 2026" },
@@ -70,14 +70,14 @@ export const experience: Experience[] = [
   {
     role: "Research Intern (Remote)",
     company: "InsCy Lab, University of Colorado Denver, USA",
-    period: "July 2023 to August 2024",
+    period: "07/2023 – 08/2024",
     detail:
       "Developed a novel 3D video conferencing system for immersive, glasses-free multi-participant meetings. Proposed a low-cost 3D volumetric display solution using a levitated and rapidly rotating LED matrix driven by magnetic levitation.",
   },
   {
     role: "Undergraduate Research Assistant",
     company: "AISIA Research Lab, Ho Chi Minh City University of Science, Vietnam",
-    period: "June 2021 to November 2022",
+    period: "06/2021 – 11/2022",
     detail:
       "Collected and organized the OOKPIK dataset of out-of-context image-caption triplets for cheapfake detection, and proposed a baseline model for the MMSys'21 grand challenge. Researched object detection models for drone detection in video data.",
   },

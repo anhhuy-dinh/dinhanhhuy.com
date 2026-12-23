@@ -1,14 +1,8 @@
 import type { Publication } from "@/types";
 
-// ─── EDIT HERE: Publications and patents (newest first) ──────────────────────
+// ─── EDIT HERE: Publications (newest first) ──────────────────────
 // href: link to the paper. Leave it out and no "Read paper" link is shown.
 const publications: Publication[] = [
-  {
-    title: "Levitation-Enabled Volumetric Display",
-    venue: "U.S. patent application",
-    venueShort: "Pending",
-    year: "Patent",
-  },
   {
     title: "EchoVision: Hybrid NPU-CPU Deployment of EfficientViT-SAM and YOLO for Real-Time Assistive Navigation",
     authors: "Su Ho Lim, Artemis Shaw, Huy Dinh, Nam Bui",

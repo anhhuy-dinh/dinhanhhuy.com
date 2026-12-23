@@ -12,8 +12,6 @@ const config: Config = {
         ink: "var(--ink)",
         muted: "var(--muted)",
         line: "var(--line)",
-        title: "var(--title)",
-        shape: "var(--shape)",
         mark: "var(--mark)",
       },
       fontFamily: { sans: ["var(--font-sora)", "Arial", "sans-serif"] },

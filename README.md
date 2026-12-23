@@ -16,7 +16,8 @@ All text lives in `src/data/`:
 |---|---|
 | `about.ts` | First screen, About, Education, Experience (with teaching), Skills |
 | `updates.ts` | Latest updates, newest first (the first 4 show, the rest are under "Earlier updates") |
-| `publications.ts` | Papers and patents; `href` adds the "Read paper" link |
+| `publications.ts` | Papers; `href` adds the "Read paper" link |
+| `patents.ts` | Patents |
 | `service.ts` | Reviewing and volunteering |
 | `awards.ts` | Awards |
 | `projects.ts` | Kept for later, not shown on the site |

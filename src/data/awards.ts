@@ -14,7 +14,7 @@ const awards: Award[] = [
   },
   {
     title: "Promoting Learning Scholarship (top 5% of students)",
-    year: "2018 to 2022",
+    year: "2018 – 2022",
     desc: "Awarded each year by Ho Chi Minh City University of Science to the top 5% of students for sustained academic excellence.",
   },
 ];

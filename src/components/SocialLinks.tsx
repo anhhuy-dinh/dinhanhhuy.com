@@ -11,7 +11,7 @@ const LINKS = [
 ];
 
 export default function SocialLinks() {
-  const box = "flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-surface transition-opacity hover:opacity-80";
+  const box = "flex h-11 w-11 items-center justify-center glass-chip rounded-xl transition-transform hover:-translate-y-0.5";
   return (
     <div className="flex flex-wrap gap-2">
       {LINKS.map(({ label, href, Icon }) => (

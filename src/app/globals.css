@@ -3,32 +3,48 @@
 @tailwind utilities;
 
 /* ─── EDIT HERE: colors ─────────────────────────────────────────────────────
-   title is a deeper #8DB9F0 in light mode, because the original is too pale to read as text. */
+   Light: #8DB9F0 #E9E8F8 #F5B69E. Dark: #111217 #DFE5EB #EF233C.
+   title-a/m/b are deeper versions where the originals are too pale to read as text. */
 :root {
   color-scheme: light;
   --surface: #e9e8f8;
-  --panel: #f7f6fd;
+  --panel: rgba(255, 255, 255, 0.55);
   --ink: #111217;
-  --muted: #4a4d5c;
-  --line: #cbcae2;
-  --title: #2868b4;
-  --shape: #8db9f0;
-  --mark: #f5b69e;
+  --muted: #434654;
+  --line: rgba(17, 18, 23, 0.13);
+  --title-a: #1f5fae;
+  --title-m: #7450b4;
+  --title-b: #b3411f;
+  --mark: #ee9a7b;
+  --shape: linear-gradient(150deg, #8db9f0 15%, #c3c4f2 55%, #f5b69e 100%);
+  --glow-a: rgba(141, 185, 240, 0.75);
+  --glow-b: rgba(245, 182, 158, 0.65);
+  --glass: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.3));
+  --glass-edge: linear-gradient(135deg, #ffffff, rgba(255, 255, 255, 0.25) 35%, rgba(255, 255, 255, 0.15) 65%, rgba(255, 255, 255, 0.9));
+  --glass-shadow: 0 18px 50px -18px rgba(50, 70, 130, 0.28), inset 0 1px 14px rgba(255, 255, 255, 0.5);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface: #111217;
-  --panel: #1b1d25;
+  --panel: rgba(223, 229, 235, 0.1);
   --ink: #dfe5eb;
-  --muted: #a3aab6;
-  --line: #30333d;
-  --title: #ef233c;
-  --shape: #ef233c;
+  --muted: #b1b7c2;
+  --line: rgba(223, 229, 235, 0.15);
+  --title-a: #ff5063;
+  --title-m: #ff8389;
+  --title-b: #ffc2b8;
   --mark: #ef233c;
+  --shape: linear-gradient(150deg, #ef233c 25%, #7d1024 100%);
+  --glow-a: rgba(239, 35, 60, 0.3);
+  --glow-b: rgba(120, 140, 175, 0.24);
+  --glass: linear-gradient(135deg, rgba(223, 229, 235, 0.12), rgba(223, 229, 235, 0.035));
+  --glass-edge: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08) 35%, rgba(255, 255, 255, 0.04) 65%, rgba(255, 255, 255, 0.28));
+  --glass-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.6), inset 0 1px 14px rgba(255, 255, 255, 0.04);
 }
 
-html { scroll-padding-top: 72px; }
-body { @apply bg-surface font-sans text-ink antialiased; }
+html { scroll-padding-top: 40px; background: var(--surface); }
+body { @apply font-sans text-ink antialiased; }
+p { text-wrap: pretty; }
 ::selection { background: var(--mark); color: #111217; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
@@ -41,11 +57,55 @@ body { @apply bg-surface font-sans text-ink antialiased; }
   }
   .link:hover { text-decoration-thickness: 3px; }
 
+  /* Color gradient that stays put while the glass panels move over it */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(55vmax 48vmax at 8% 12%, var(--glow-a), transparent 70%),
+      radial-gradient(50vmax 46vmax at 96% 48%, var(--glow-b), transparent 70%),
+      radial-gradient(52vmax 40vmax at 25% 104%, var(--glow-a), transparent 70%),
+      var(--surface);
+  }
+
+  /* Liquid glass: blurred see-through body, bright rim, soft inner light */
+  .glass, .glass-chip {
+    position: relative;
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(1.7);
+    -webkit-backdrop-filter: blur(22px) saturate(1.7);
+    box-shadow: var(--glass-shadow);
+  }
+  .glass-chip { background: var(--panel); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+  .glass::after, .glass-chip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.25px;
+    background: var(--glass-edge);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .title {
+    padding-bottom: 0.08em;
+    background: linear-gradient(100deg, var(--title-a) 10%, var(--title-m) 58%, var(--title-b) 105%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  .shape { background: var(--shape); }
+
   /* The logo file as a mask, so it follows the theme color */
   .logo-mark {
     width: 30px;
     height: 26px;
-    background: var(--title);
+    background: linear-gradient(120deg, var(--title-a), var(--title-m), var(--title-b));
     mask: url("/logo.svg") center / contain no-repeat;
     -webkit-mask: url("/logo.svg") center / contain no-repeat;
   }
@@ -58,4 +118,8 @@ body { @apply bg-surface font-sans text-ink antialiased; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  [data-reveal="waiting"] { opacity: 0; transform: translateY(28px); }
+  [data-reveal="shown"] { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
+
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
