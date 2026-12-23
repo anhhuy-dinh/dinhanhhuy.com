@@ -13,7 +13,7 @@ export const featured: FeaturedResearch = {
   cover: "/images/echovision-video.jpg",
 };
 
-// The summary shows when the card is opened. Unpublished work: broad topic only. No methods, devices, results or pictures.
+// Unpublished work: broad topic only. No methods, devices, results or pictures.
 const research: ResearchTopic[] = [
   { title: "Lung health at home", summary: "Sensing systems for home-based pulmonary monitoring.", status: "Ongoing" },
   { title: "Taste perception", summary: "Neural decoding of how people perceive taste.", status: "Ongoing" },

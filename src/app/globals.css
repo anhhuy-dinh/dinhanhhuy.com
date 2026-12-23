@@ -95,15 +95,36 @@ p { text-wrap: pretty; }
     box-shadow: 0 22px 44px -20px color-mix(in srgb, var(--title-a) 55%, transparent), inset 0 1px 14px rgba(255, 255, 255, 0.08);
   }
 
-  /* Round arrow in the corner of a research card */
-  .card-toggle {
-    display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 999px;
-    border: 1.5px solid color-mix(in srgb, var(--link) 45%, transparent); color: var(--link);
-    transition: background-color .25s, color .25s;
+  /* Published research: a frame with its top right corner cut out, and a round arrow in the gap.
+     --n: size of the cut-out, --r: outer corners, --c: inner corner */
+  .notch-card { --n: 58px; position: relative; transition: transform .35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .notch-card:hover, .notch-card:focus-within { transform: translateY(-6px); }
+  .notch-shape { position: absolute; inset: 0; filter: drop-shadow(0 8px 10px rgba(50, 70, 130, 0.1)); transition: filter .35s; }
+  .notch-card:hover .notch-shape, .notch-card:focus-within .notch-shape { filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--title-a) 28%, transparent)); }
+  .notch-shape::before, .notch-shape::after {
+    --cut: calc(var(--n) + var(--r));
+    content: "";
+    position: absolute;
+    border-radius: var(--r) 0 var(--r) var(--r);
+    mask:
+      linear-gradient(#000 0 0) 0 100% / 100% calc(100% - var(--cut) + .5px) no-repeat,
+      linear-gradient(#000 0 0) 0 0 / calc(100% - var(--cut) + .5px) 100% no-repeat,
+      linear-gradient(#000 0 0) 0 var(--r) / calc(100% - var(--n)) 100% no-repeat,
+      linear-gradient(#000 0 0) 0 var(--n) / calc(100% - var(--r) + .5px) 100% no-repeat,
+      radial-gradient(circle at 0 100%, #000 calc(var(--r) - .5px), transparent calc(var(--r) + .5px)) calc(100% - var(--n)) 0 / var(--r) var(--r) no-repeat,
+      radial-gradient(circle at 0 100%, #000 calc(var(--r) - .5px), transparent calc(var(--r) + .5px)) 100% var(--n) / var(--r) var(--r) no-repeat,
+      radial-gradient(circle at 100% 0, transparent calc(var(--c) - .5px), #000 calc(var(--c) + .5px)) calc(100% - var(--n) + var(--c)) calc(var(--n) - var(--c)) / var(--c) var(--c) no-repeat;
   }
-  .card-toggle svg { transition: transform .35s; }
-  .card-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-  .research-card:hover .card-toggle, .card-toggle:focus-visible { background: var(--link); color: var(--surface); }
+  .notch-shape::before { --r: 22px; --c: 22px; inset: 0; background: var(--glass-edge), var(--surface); }
+  .notch-shape::after { --r: 20.75px; --c: 23.25px; inset: 1.25px; background: var(--glass), var(--surface); }
+  .notch-toggle {
+    position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 999px;
+    background: var(--title-a); color: #fff; transition: transform .25s;
+  }
+  .notch-toggle:focus-visible { border-radius: 999px; }
+  .notch-toggle:hover { transform: scale(1.07); }
+  .notch-toggle svg { transition: transform .35s; }
+  .notch-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 
   /* Every other section sits on a soft band with round corners, set in from the screen edges */
   .band { background: var(--surface); }
@@ -154,6 +175,6 @@ p { text-wrap: pretty; }
   [data-reveal="shown"] { transition: opacity 0.7s ease-out, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 }
 
-@media (prefers-reduced-motion: reduce) { .research-card, .research-card:hover, .research-card:focus-within { transform: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .research-card, .research-card:hover, .research-card:focus-within, .notch-card, .notch-card:hover, .notch-card:focus-within { transform: none; transition: none; } }
 
 @media print { [data-reveal] { opacity: 1 !important; transform: none !important; } }
